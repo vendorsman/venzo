@@ -1,0 +1,190 @@
+<header class="site-header">
+    <div class="nav-shell" (mouseleave)="onNavMouseLeave()">
+        <!-- NAVBAR -->
+        <nav class="navbar">
+
+            <!-- LOGO -->
+            <a routerLink="/" class="brand" aria-label="NOVA Home" title="Go to Home">
+                <span class="brand-mark">N</span>
+                <span class="brand-name">NOVA</span>
+            </a>
+
+            <!-- DESKTOP LINKS -->
+            <div class="nav-links">
+
+                <!-- PRODUCTS -->
+                <button class="nav-link" [class.active]="activeMenu === 'products'" (mouseenter)="openMenu('products')"
+                    (click)="toggleMenu('products')">
+                    Products
+                    <i class="fa-solid" [class.fa-chevron-down]="activeMenu !== 'products'"
+                        [class.fa-chevron-up]="activeMenu === 'products'"></i>
+                </button>
+
+                <!-- SOLUTIONS -->
+                <button class="nav-link" [class.active]="activeMenu === 'solutions'"
+                    (mouseenter)="openMenu('solutions')" (click)="toggleMenu('solutions')">
+                    Solutions
+                    <i class="fa-solid" [class.fa-chevron-down]="activeMenu !== 'solutions'"
+                        [class.fa-chevron-up]="activeMenu === 'solutions'"></i>
+                </button>
+
+                <!-- DEVELOPERS -->
+                <button class="nav-link" [class.active]="activeMenu === 'developers'"
+                    (mouseenter)="openMenu('developers')" (click)="toggleMenu('developers')">
+                    Developers
+                    <i class="fa-solid" [class.fa-chevron-down]="activeMenu !== 'developers'"
+                        [class.fa-chevron-up]="activeMenu === 'developers'"></i>
+                </button>
+
+                <!-- RESOURCES -->
+                <button class="nav-link" [class.active]="activeMenu === 'resources'"
+                    (mouseenter)="openMenu('resources')" (click)="toggleMenu('resources')">
+                    Resources
+                    <i class="fa-solid" [class.fa-chevron-down]="activeMenu !== 'resources'"
+                        [class.fa-chevron-up]="activeMenu === 'resources'"></i>
+                </button>
+
+                <!-- PRICING -->
+                <a routerLink="/pricing" class="nav-link pricing" (mouseenter)="closeMenu()">
+                    Pricing
+                </a>
+
+            </div>
+
+            <!-- RIGHT ACTIONS -->
+            <div class="nav-actions">
+                <a routerLink="/sign-in" class="sign-in">
+                    Sign in
+                </a>
+
+                <a routerLink="/sign-up" class="get-started">
+                    Get started <span>↗</span>
+                </a>
+            </div>
+
+            <!-- MOBILE TOGGLE -->
+            <button class="mobile-toggle" (click)="toggleMobileMenu()" aria-label="Toggle navigation"
+                [attr.aria-expanded]="mobileMenuOpen">
+
+                <span [class.open]="mobileMenuOpen"></span>
+                <span [class.open]="mobileMenuOpen"></span>
+
+            </button>
+
+        </nav>
+
+        <!-- DESKTOP MEGA MENU -->
+        <div class="mega-menu" [class.visible]="activeMenu !== null">
+
+            @if (activeMenu) {
+
+            <div class="mega-content">
+                <div class="mega-groups">
+
+                    @for (group of getActiveGroups(); track group.heading) {
+
+                    <div class="mega-column">
+
+                        <p class="column-heading">
+                            {{ group.heading }}
+                        </p>
+
+                        @for (item of group.links; track item.name) {
+
+                        <a routerLink="/" class="mega-link" (click)="closeMenu()">
+
+                            <span class="link-icon">
+                                {{ item.icon }}
+                            </span>
+
+                            <span class="link-content">
+                                <strong>{{ item.name }}</strong>
+                                <small>{{ item.description }}</small>
+                            </span>
+
+                            <span class="link-arrow">↗</span>
+
+                        </a>
+
+                        }
+
+                    </div>
+
+                    }
+
+                </div>
+            </div>
+
+            <div class="mega-footer">
+                <span>Designed for what's next.</span>
+
+                <a routerLink="/" (click)="closeMenu()">
+                    Explore all →
+                </a>
+            </div>
+
+            }
+
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div class="mobile-menu" [class.mobile-open]="mobileMenuOpen">
+
+            @for (menu of mobileMenus; track menu.key) {
+
+            <button class="mobile-link" (click)="toggleMenu(menu.key)">
+
+                {{ menu.name }}
+
+                <i class="fa-solid" [class.fa-chevron-down]="activeMenu !== menu.key"
+                    [class.fa-chevron-up]="activeMenu === menu.key">
+                </i>
+
+            </button>
+
+            @if (activeMenu === menu.key) {
+
+            <div class="mobile-submenu">
+
+                @for (group of getGroups(menu.key); track group.heading) {
+
+                @for (item of group.links; track item.name) {
+
+                <a routerLink="/" (click)="closeMobileMenu()">
+                    {{ item.name }}
+                </a>
+
+                }
+
+                }
+
+            </div>
+
+            }
+
+            }
+
+            <a routerLink="/pricing" class="mobile-link" (click)="closeMobileMenu()">
+                Pricing
+            </a>
+
+            <div class="mobile-actions">
+
+                <a routerLink="/sign-in" (click)="closeMobileMenu()">
+                    Sign in
+                </a>
+
+                <a routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()">
+                    Contact
+                </a>
+
+                <a routerLink="/contact" class="get-started" (click)="closeMobileMenu()">
+                    Get started ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</header>
