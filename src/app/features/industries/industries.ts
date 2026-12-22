@@ -3,10 +3,15 @@ import {
   Component,
   ElementRef,
   ViewChild,
-  HostListener,
-  signal,
-  OnDestroy
+  AfterViewInit,
+  OnDestroy,
+  signal
 } from '@angular/core';
+
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-industries',
@@ -14,7 +19,7 @@ import {
   templateUrl: './industries.html',
   styleUrl: './industries.scss'
 })
-export class Industries implements OnDestroy {
+export class Industries implements AfterViewInit, OnDestroy {
 
   @ViewChild('section')
   section!: ElementRef<HTMLElement>;
@@ -22,46 +27,72 @@ export class Industries implements OnDestroy {
   words = ['Startups', 'MSMEs', 'Enterprises'];
 
   currentWord = signal('Startups');
-  isVisible = signal(true);
 
-  private lastIndex = 0;
-  private timer?: ReturnType<typeof setTimeout>;
+  private context?: gsap.Context;
+  private animation?: gsap.core.Timeline;
 
-  @HostListener('window:scroll')
-  onScroll(): void {
+  ngAfterViewInit(): void {
+    const section = this.section.nativeElement;
+    const word = section.querySelector('.changing-word') as HTMLElement;
 
-    if (!this.section) return;
+    this.context = gsap.context(() => {
 
-    const rect = this.section.nativeElement.getBoundingClientRect();
+      gsap.set(word, {
+        transformOrigin: 'center center'
+      });
 
-    // Start changing when section reaches screen center
-    const startPoint = window.innerHeight / 2;
+      this.animation = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'center center',
+          end: '+=1100',
+          pin: true,
+          scrub: 0.5,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
 
-    const progress = startPoint - rect.top;
+          onUpdate: (self) => {
+            const index = Math.min(
+              this.words.length - 1,
+              Math.floor(self.progress * this.words.length)
+            );
 
-    if (progress < 0) return;
+            if (this.currentWord() !== this.words[index]) {
+              this.currentWord.set(this.words[index]);
 
-    // Change words at 220px intervals
-    const index = Math.min(
-      this.words.length - 1,
-      Math.floor(progress / 220)
-    );
+              gsap.fromTo(word,
+                {
+                  opacity: 0,
+                  y: 20,
+                  scale: 0.92,
+                  filter: 'blur(5px)'
+                },
+                {
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  filter: 'blur(0px)',
+                  duration: 0.65,
+                  ease: 'power3.out',
+                  overwrite: true
+                }
+              );
+            }
+          }
+        }
+      });
 
-    if (index === this.lastIndex) return;
+      this.animation.to({}, {
+        duration: 3,
+        ease: 'none'
+      });
 
-    this.lastIndex = index;
+    }, section);
 
-    clearTimeout(this.timer);
-
-    this.isVisible.set(false);
-
-    this.timer = setTimeout(() => {
-      this.currentWord.set(this.words[index]);
-      this.isVisible.set(true);
-    }, 250);
+    ScrollTrigger.refresh();
   }
 
   ngOnDestroy(): void {
-    clearTimeout(this.timer);
+    this.context?.revert();
   }
 }

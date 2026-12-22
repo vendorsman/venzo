@@ -1,0 +1,60 @@
+<section class="why-section">
+    <div class="section-container">
+
+        <div class="why-layout">
+
+            <!-- LEFT CONTENT -->
+            <div class="why-content">
+
+                <span class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    WHY NOVA
+                </span>
+
+                <h2>
+                    More than technology.
+                    <span>We create impact.</span>
+                </h2>
+
+                <p>
+                    We believe technology should do more than solve problems.
+                    It should create opportunities, improve experiences and
+                    unlock business potential.
+                </p>
+
+                <a routerLink="/about" class="text-link">
+                    Discover our approach
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+            <!-- RIGHT STATS -->
+            <div class="stats-grid" #statsSection>
+
+                @for (stat of stats; track stat.label; let i = $index) {
+
+                <div class="stat-card" [class.featured]="i === 0">
+
+                    <span class="stat-index">
+                        0{{ i + 1 }}
+                    </span>
+
+                    <div class="stat-number">
+                        <h3>{{ stat.count }}{{ stat.suffix }}</h3>
+                    </div>
+
+                    <p>{{ stat.label }}</p>
+
+                    <span class="stat-decoration"></span>
+
+                </div>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

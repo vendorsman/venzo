@@ -1,84 +1,34 @@
 
-import {Component,AfterViewInit,OnDestroy,ElementRef,} from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+
 import { ClientMarquee } from '../client-marquee/client-marquee';
 import { DifferentSectionComponent } from '../different-section/different-section';
 import { Industries } from '../industries/industries';
+import { WhyChooseUs } from '../why-choose-us/why-choose-us';
+import { Testimonials } from '../testimonials/testimonials';
+import { FinalCta } from '../final-cta/final-cta';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink,ClientMarquee,DifferentSectionComponent,Industries],
+
+  imports: [
+    RouterLink,
+    ClientMarquee,
+    DifferentSectionComponent,
+    Industries,
+    WhyChooseUs,
+    Testimonials,
+    FinalCta
+  ],
+
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
-export class Home implements AfterViewInit, OnDestroy {
+export class Home {
 
-  private observer?: IntersectionObserver;
-
-  constructor(private elementRef: ElementRef<HTMLElement>) {}
-
-  // =====================================
-  // SCROLL REVEAL ANIMATION
-  // =====================================
-
-  ngAfterViewInit(): void {
-
-    // Check browser support
-    if (typeof IntersectionObserver === 'undefined') {
-      this.elementRef.nativeElement
-        .querySelectorAll('.reveal')
-        .forEach(element => element.classList.add('is-visible'));
-
-      return;
-    }
-
-    this.observer = new IntersectionObserver(
-      (entries) => {
-
-        entries.forEach(entry => {
-
-          if (entry.isIntersecting) {
-
-            entry.target.classList.add('is-visible');
-
-            // Stop observing after animation
-            this.observer?.unobserve(entry.target);
-
-          }
-
-        });
-
-      },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
-      }
-    );
-
-    // Observe only elements inside home component
-    const revealElements =
-      this.elementRef.nativeElement.querySelectorAll('.reveal');
-
-    revealElements.forEach(element => {
-      this.observer?.observe(element);
-    });
-
-  }
-
-  // =====================================
-  // CLEANUP
-  // =====================================
-
-  ngOnDestroy(): void {
-    this.observer?.disconnect();
-    this.observer = undefined;
-  }
-
-  // =====================================
   // SERVICES
-  // =====================================
-
   services = [
     {
       number: '01',
@@ -110,10 +60,7 @@ export class Home implements AfterViewInit, OnDestroy {
     }
   ];
 
-  // =====================================
   // SOLUTIONS
-  // =====================================
-
   solutions = [
     {
       title: 'Business Automation',
@@ -135,10 +82,7 @@ export class Home implements AfterViewInit, OnDestroy {
     }
   ];
 
-  // =====================================
   // INDUSTRIES
-  // =====================================
-
   industries = [
     'Healthcare',
     'Finance',
@@ -146,54 +90,6 @@ export class Home implements AfterViewInit, OnDestroy {
     'Education',
     'Retail',
     'Technology'
-  ];
-
-  // =====================================
-  // COMPANY STATISTICS
-  // =====================================
-
-  stats = [
-    {
-      value: '50+',
-      label: 'Projects Delivered'
-    },
-    {
-      value: '25+',
-      label: 'Happy Clients'
-    },
-    {
-      value: '10+',
-      label: 'Technology Experts'
-    },
-    {
-      value: '98%',
-      label: 'Client Satisfaction'
-    }
-  ];
-
-  // =====================================
-  // TESTIMONIALS
-  // =====================================
-
-  testimonials = [
-    {
-      quote:
-        'NOVA helped us simplify our business operations through innovative technology solutions.',
-      name: 'Alex Morgan',
-      role: 'Business Director'
-    },
-    {
-      quote:
-        'Their team understood our requirements and delivered a solution that improved our workflow.',
-      name: 'Sarah Williams',
-      role: 'Operations Manager'
-    },
-    {
-      quote:
-        'A professional technology partner with a clear focus on quality and business outcomes.',
-      name: 'David Anderson',
-      role: 'Founder'
-    }
   ];
 
 }

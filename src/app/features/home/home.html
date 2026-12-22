@@ -1,6 +1,5 @@
 <main class="home-page">
 
-
     <!-- HERO SECTION -->
     <section class="hero-section">
 
@@ -22,7 +21,9 @@
                 </h1>
 
                 <p class="hero-description">
-                    We turn ideas into impactful digital products, intelligent software, scalable SaaS platforms, mobile applications, and innovative technology solutions that move businesses forward.
+                    We turn ideas into impactful digital products, intelligent software,
+                    scalable SaaS platforms, mobile applications, and innovative
+                    technology solutions that move businesses forward.
                 </p>
 
                 <div class="hero-buttons">
@@ -45,66 +46,67 @@
                 </div>
 
             </div>
+
         </div>
 
     </section>
-    
-<app-client-marquee></app-client-marquee>
 
-
+    <!-- CLIENT MARQUEE -->
+    <app-client-marquee></app-client-marquee>
 
     <!-- SERVICES SECTION -->
     <section class="services-section">
 
-  <div class="section-container">
+        <div class="section-container">
 
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">WHAT WE DO</span>
+            <div class="section-heading">
 
-        <h2>
-          Technology built for
-          <span>what's next.</span>
-        </h2>
-      </div>
+                <div>
+                    <span class="eyebrow">WHAT WE DO</span>
 
-      <p>
-        We combine engineering, innovation and expertise
-        to create technology that moves businesses forward.
-      </p>
-    </div>
+                    <h2>
+                        Technology built for
+                        <span>what's next.</span>
+                    </h2>
+                </div>
 
-    <div class="services-grid">
+                <p>
+                    We combine engineering, innovation and expertise
+                    to create technology that moves businesses forward.
+                </p>
 
-      @for (service of services; track service.number) {
+            </div>
 
-        <article class="service-card">
+            <div class="services-grid">
 
-          <div class="service-top">
-            <span class="service-number">{{ service.number }}</span>
-            <span class="service-icon">{{ service.icon }}</span>
-          </div>
+                @for (service of services; track service.number) {
 
-          <div class="service-content">
-            <h3>{{ service.title }}</h3>
-            <p>{{ service.description }}</p>
-          </div>
+                <article class="service-card">
 
-          <a routerLink="/services" class="card-link">
-            Explore service
-            <span>↗</span>
-          </a>
+                    <div class="service-top">
+                        <span class="service-number">{{ service.number }}</span>
+                        <span class="service-icon">{{ service.icon }}</span>
+                    </div>
 
-        </article>
+                    <div class="service-content">
+                        <h3>{{ service.title }}</h3>
+                        <p>{{ service.description }}</p>
+                    </div>
 
-      }
+                    <a routerLink="/services" class="card-link">
+                        Explore service
+                        <span>↗</span>
+                    </a>
 
-    </div>
+                </article>
 
-  </div>
+                }
 
-</section>
+            </div>
 
+        </div>
+
+    </section>
 
     <!-- SOLUTIONS SECTION -->
     <section class="solutions-section">
@@ -133,7 +135,6 @@
                     </a>
 
                 </div>
-
 
                 <div class="solutions-list">
 
@@ -166,7 +167,6 @@
 
     </section>
 
-
     <!-- INDUSTRIES SECTION -->
     <section class="industries-section">
 
@@ -188,7 +188,6 @@
 
             </div>
 
-
             <div class="industries-grid">
 
                 @for (industry of industries; track industry) {
@@ -209,204 +208,15 @@
 
     </section>
 
+    <!-- OTHER HOME COMPONENTS -->
+    <app-different-section></app-different-section>
 
-<app-different-section></app-different-section>
-<app-industries></app-industries>
-    
-    <!-- WHY CHOOSE US -->
-    <section class="why-section">
+    <app-industries></app-industries>
 
-        <div class="section-container">
+    <app-why-choose-us></app-why-choose-us>
 
-            <div class="why-layout">
+    <app-testimonials></app-testimonials>
 
-                <div class="why-content">
-
-                    <span class="eyebrow">WHY NOVA</span>
-
-                    <h2>
-                        More than technology.
-                        <span>We create impact.</span>
-                    </h2>
-
-                    <p>
-                        We believe technology should do more than
-                        solve problems. It should create opportunities,
-                        improve experiences and unlock business potential.
-                    </p>
-
-                    <a routerLink="/about" class="text-link">
-                        Discover our approach <span>↗</span>
-                    </a>
-
-                </div>
-
-
-                <div class="stats-grid">
-
-                    @for (stat of stats; track stat.label) {
-
-                    <div class="stat-card">
-
-                        <h3>{{ stat.value }}</h3>
-                        <p>{{ stat.label }}</p>
-
-                    </div>
-
-                    }
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CASE STUDIES -->
-    <section class="case-section">
-
-        <div class="section-container">
-
-            <div class="section-heading">
-
-                <div>
-                    <span class="eyebrow">OUR WORK</span>
-
-                    <h2>
-                        Ideas turned into
-                        <span>real impact.</span>
-                    </h2>
-                </div>
-
-                <a routerLink="/case-studies" class="text-link">
-                    View all projects ↗
-                </a>
-
-            </div>
-
-
-            <div class="case-grid">
-
-                <article class="case-card case-large">
-
-                    <div class="case-visual case-visual-one">
-                        <span>01 / DIGITAL INNOVATION</span>
-                        <div class="case-shape">N</div>
-                    </div>
-
-                    <div class="case-info">
-                        <div>
-                            <h3>Digital Transformation</h3>
-                            <p>Enterprise Technology</p>
-                        </div>
-                        <span>↗</span>
-                    </div>
-
-                </article>
-
-
-                <article class="case-card">
-
-                    <div class="case-visual case-visual-two">
-                        <span>02 / INTELLIGENCE</span>
-                        <div class="case-shape">AI</div>
-                    </div>
-
-                    <div class="case-info">
-                        <div>
-                            <h3>Intelligent Solutions</h3>
-                            <p>Artificial Intelligence</p>
-                        </div>
-                        <span>↗</span>
-                    </div>
-
-                </article>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- TESTIMONIALS -->
-    <section class="testimonials-section">
-
-        <div class="section-container">
-
-            <div class="center-heading">
-
-                <span class="eyebrow">CLIENT EXPERIENCES</span>
-
-                <h2>
-                    Trusted partnerships.
-                    <span>Meaningful results.</span>
-                </h2>
-
-            </div>
-
-
-            <div class="testimonial-grid">
-
-                @for (testimonial of testimonials; track testimonial.name) {
-
-                <article class="testimonial-card">
-
-                    <div class="quote-mark">“</div>
-
-                    <p>{{ testimonial.quote }}</p>
-
-                    <div class="testimonial-author">
-
-                        <div class="author-avatar">
-                            {{ testimonial.name.charAt(0) }}
-                        </div>
-
-                        <div>
-                            <strong>{{ testimonial.name }}</strong>
-                            <small>{{ testimonial.role }}</small>
-                        </div>
-
-                    </div>
-
-                </article>
-
-                }
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- FINAL CTA -->
-    <section class="final-cta">
-
-        <div class="cta-glow"></div>
-
-        <div class="cta-content">
-
-            <span class="eyebrow">LET'S BUILD THE FUTURE</span>
-
-            <h2>
-                Have an idea?
-                <span>Let's make it happen.</span>
-            </h2>
-
-            <p>
-                Let's discuss how NOVA can help transform
-                your business through technology.
-            </p>
-
-            <a routerLink="/contact" class="cta-button">
-                Start a Conversation <span>↗</span>
-            </a>
-
-        </div>
-
-    </section>
+    <app-final-cta></app-final-cta>
 
 </main>
