@@ -1,0 +1,38 @@
+<section class="clients-section">
+
+  <div class="clients-heading">
+    <span class="section-label">OUR PARTNERSHIPS</span>
+
+    <h2>
+      Trusted by businesses.
+      <span>Driven by innovation.</span>
+    </h2>
+
+    <p>
+      Building meaningful technology partnerships that move businesses forward.
+    </p>
+  </div>
+
+  <div class="marquee-wrapper">
+
+    <div class="marquee-track">
+
+      <!-- FIRST SET -->
+      @for (client of clients; track client.name) {
+        <div class="client-logo">
+          <img [src]="client.logo" [alt]="client.name + ' logo'">
+        </div>
+      }
+
+      <!-- DUPLICATE SET FOR INFINITE LOOP -->
+      @for (client of clients; track client.name + '-duplicate') {
+        <div class="client-logo" aria-hidden="true">
+          <img [src]="client.logo" alt="">
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+</section>

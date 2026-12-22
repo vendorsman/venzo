@@ -1,1 +1,412 @@
-<p>home works!</p>
+<main class="home-page">
+
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+
+        <div class="hero-glow glow-one"></div>
+        <div class="hero-glow glow-two"></div>
+
+        <div class="hero-container">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <span class="status-dot"></span>
+                    INNOVATION MEETS INTELLIGENCE
+                </div>
+
+                <h1>
+                    Transforming Ideas
+                    Into <span>Digital Reality.</span>
+                </h1>
+
+                <p class="hero-description">
+                    We turn ideas into impactful digital products, intelligent software, scalable SaaS platforms, mobile applications, and innovative technology solutions that move businesses forward.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a routerLink="/contact" class="primary-btn">
+                        Let's Build Together
+                        <span>↗</span>
+                    </a>
+
+                    <a routerLink="/solutions" class="secondary-btn">
+                        Explore Solutions
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="hero-trust">
+                    <span class="trust-line"></span>
+                    <p>Building smarter businesses through technology.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+    
+<app-client-marquee></app-client-marquee>
+
+
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section">
+
+  <div class="section-container">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">WHAT WE DO</span>
+
+        <h2>
+          Technology built for
+          <span>what's next.</span>
+        </h2>
+      </div>
+
+      <p>
+        We combine engineering, innovation and expertise
+        to create technology that moves businesses forward.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      @for (service of services; track service.number) {
+
+        <article class="service-card">
+
+          <div class="service-top">
+            <span class="service-number">{{ service.number }}</span>
+            <span class="service-icon">{{ service.icon }}</span>
+          </div>
+
+          <div class="service-content">
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+          </div>
+
+          <a routerLink="/services" class="card-link">
+            Explore service
+            <span>↗</span>
+          </a>
+
+        </article>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+
+    <!-- SOLUTIONS SECTION -->
+    <section class="solutions-section">
+
+        <div class="section-container">
+
+            <div class="solutions-layout">
+
+                <div class="solutions-intro">
+
+                    <span class="eyebrow">OUR SOLUTIONS</span>
+
+                    <h2>
+                        One vision.
+                        <span>Multiple possibilities.</span>
+                    </h2>
+
+                    <p>
+                        From intelligent automation to enterprise
+                        technology, we help organizations solve
+                        complex challenges with simple solutions.
+                    </p>
+
+                    <a routerLink="/solutions" class="primary-btn">
+                        Discover Solutions <span>↗</span>
+                    </a>
+
+                </div>
+
+
+                <div class="solutions-list">
+
+                    @for (solution of solutions; track solution.title) {
+
+                    <article class="solution-item">
+
+                        <div>
+                            <span class="solution-icon">
+                                {{ solution.icon }}
+                            </span>
+                        </div>
+
+                        <div class="solution-content">
+                            <h3>{{ solution.title }}</h3>
+                            <p>{{ solution.description }}</p>
+                        </div>
+
+                        <span class="solution-arrow">↗</span>
+
+                    </article>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INDUSTRIES SECTION -->
+    <section class="industries-section">
+
+        <div class="section-container">
+
+            <div class="center-heading">
+
+                <span class="eyebrow">INDUSTRIES WE SERVE</span>
+
+                <h2>
+                    Innovation across
+                    <span>every industry.</span>
+                </h2>
+
+                <p>
+                    Technology solutions designed around the
+                    unique needs of your industry.
+                </p>
+
+            </div>
+
+
+            <div class="industries-grid">
+
+                @for (industry of industries; track industry) {
+
+                <a routerLink="/industries" class="industry-card">
+
+                    <span>{{ industry }}</span>
+
+                    <span class="industry-arrow">↗</span>
+
+                </a>
+
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+<app-different-section></app-different-section>
+<app-industries></app-industries>
+    
+    <!-- WHY CHOOSE US -->
+    <section class="why-section">
+
+        <div class="section-container">
+
+            <div class="why-layout">
+
+                <div class="why-content">
+
+                    <span class="eyebrow">WHY NOVA</span>
+
+                    <h2>
+                        More than technology.
+                        <span>We create impact.</span>
+                    </h2>
+
+                    <p>
+                        We believe technology should do more than
+                        solve problems. It should create opportunities,
+                        improve experiences and unlock business potential.
+                    </p>
+
+                    <a routerLink="/about" class="text-link">
+                        Discover our approach <span>↗</span>
+                    </a>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    @for (stat of stats; track stat.label) {
+
+                    <div class="stat-card">
+
+                        <h3>{{ stat.value }}</h3>
+                        <p>{{ stat.label }}</p>
+
+                    </div>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CASE STUDIES -->
+    <section class="case-section">
+
+        <div class="section-container">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">OUR WORK</span>
+
+                    <h2>
+                        Ideas turned into
+                        <span>real impact.</span>
+                    </h2>
+                </div>
+
+                <a routerLink="/case-studies" class="text-link">
+                    View all projects ↗
+                </a>
+
+            </div>
+
+
+            <div class="case-grid">
+
+                <article class="case-card case-large">
+
+                    <div class="case-visual case-visual-one">
+                        <span>01 / DIGITAL INNOVATION</span>
+                        <div class="case-shape">N</div>
+                    </div>
+
+                    <div class="case-info">
+                        <div>
+                            <h3>Digital Transformation</h3>
+                            <p>Enterprise Technology</p>
+                        </div>
+                        <span>↗</span>
+                    </div>
+
+                </article>
+
+
+                <article class="case-card">
+
+                    <div class="case-visual case-visual-two">
+                        <span>02 / INTELLIGENCE</span>
+                        <div class="case-shape">AI</div>
+                    </div>
+
+                    <div class="case-info">
+                        <div>
+                            <h3>Intelligent Solutions</h3>
+                            <p>Artificial Intelligence</p>
+                        </div>
+                        <span>↗</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+
+        <div class="section-container">
+
+            <div class="center-heading">
+
+                <span class="eyebrow">CLIENT EXPERIENCES</span>
+
+                <h2>
+                    Trusted partnerships.
+                    <span>Meaningful results.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="testimonial-grid">
+
+                @for (testimonial of testimonials; track testimonial.name) {
+
+                <article class="testimonial-card">
+
+                    <div class="quote-mark">“</div>
+
+                    <p>{{ testimonial.quote }}</p>
+
+                    <div class="testimonial-author">
+
+                        <div class="author-avatar">
+                            {{ testimonial.name.charAt(0) }}
+                        </div>
+
+                        <div>
+                            <strong>{{ testimonial.name }}</strong>
+                            <small>{{ testimonial.role }}</small>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+
+        <div class="cta-glow"></div>
+
+        <div class="cta-content">
+
+            <span class="eyebrow">LET'S BUILD THE FUTURE</span>
+
+            <h2>
+                Have an idea?
+                <span>Let's make it happen.</span>
+            </h2>
+
+            <p>
+                Let's discuss how NOVA can help transform
+                your business through technology.
+            </p>
+
+            <a routerLink="/contact" class="cta-button">
+                Start a Conversation <span>↗</span>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>

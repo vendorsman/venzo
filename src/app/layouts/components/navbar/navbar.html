@@ -11,6 +11,9 @@
 
             <!-- DESKTOP LINKS -->
             <div class="nav-links">
+                <a routerLink="/" class="nav-link home-link" (mouseenter)="closeMenu()" (click)="closeMobileMenu()">
+                    Home
+                </a>
 
                 <!-- PRODUCTS -->
                 <button class="nav-link" [class.active]="activeMenu === 'products'" (mouseenter)="openMenu('products')"
@@ -54,7 +57,7 @@
             <!-- RIGHT ACTIONS -->
             <div class="nav-actions">
                 <a routerLink="/sign-in" class="sign-in">
-                    Sign in
+                    lang
                 </a>
 
                 <a routerLink="/sign-up" class="get-started">

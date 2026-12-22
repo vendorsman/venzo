@@ -1,0 +1,134 @@
+.clients-section {
+  width: 100%;
+  padding: 90px 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.clients-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 55px;
+  padding: 0 20px;
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #777;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: #111;
+    margin: 18px 0 12px;
+
+    span {
+      color: #858585;
+    }
+  }
+
+  p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+
+  // Fade edges
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.client-logo {
+  width: 190px;
+  height: 100px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px 35px;
+
+  img {
+    width: 125px;
+    height: 50px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.55;
+    transition: all 0.3s ease;
+  }
+
+  &:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .clients-section {
+    padding: 65px 0;
+  }
+
+  .client-logo {
+    width: 145px;
+    height: 80px;
+
+    img {
+      width: 100px;
+      height: 40px;
+    }
+  }
+
+  .marquee-track {
+    animation-duration: 25s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
