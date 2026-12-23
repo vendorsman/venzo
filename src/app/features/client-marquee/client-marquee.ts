@@ -9,14 +9,13 @@ import { Component } from '@angular/core';
 export class ClientMarquee {
 
   clients = [
-    { name: 'Google', logo: 'assets/images/clients/google.svg' },
-    { name: 'Microsoft', logo: 'assets/images/clients/microsoft.svg' },
-    { name: 'Amazon', logo: 'assets/images/clients/amazon.svg' },
-    { name: 'Adobe', logo: 'assets/images/clients/adobe.svg' },
-    { name: 'Meta', logo: 'assets/images/clients/meta.svg' },
-    { name: 'IBM', logo: 'assets/images/clients/ibm.svg' },
-    { name: 'Oracle', logo: 'assets/images/clients/oracle.svg' },
-    { name: 'Intel', logo: 'assets/images/clients/intel.svg' }
+    { name: 'IBM', logo: 'assets/images/IBM-logo.png' },
+    { name: 'Google', logo: 'assets/images/google-logo.png' },
+    { name: 'Microsoft', logo: 'assets/images/fldec-logo.jfif' },
+    { name: 'Amazon', logo: 'assets/images/amazon-logo.png' },
+    { name: 'Adobe', logo: 'assets/images/hns-logo.png' },
+    { name: 'Meta', logo: 'assets/images/Zoho-logo.jfif' },
+    { name: 'Oracle', logo: 'assets/images/oracle-logo.png' }
   ];
 
 }

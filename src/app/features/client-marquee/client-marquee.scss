@@ -131,4 +131,207 @@
   .marquee-track {
     animation: none;
   }
+}.clients-section {
+  width: 100%;
+  padding: 90px 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+// HEADING
+
+.clients-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 65px;
+  padding: 0 20px;
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #777;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: #111;
+    margin: 18px 0 12px;
+
+    span {
+      color: #858585;
+    }
+  }
+
+  p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+// MARQUEE WRAPPER
+
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+// MARQUEE TRACK
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+// LOGO GROUP
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+// INDIVIDUAL LOGO
+
+.client-logo {
+  width: 260px;
+  height: 150px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px 30px;
+
+  img {
+    width: 200px;
+    height: 100px;
+
+    object-fit: contain;
+
+    filter: grayscale(100%);
+    opacity: 0.65;
+
+    transition:
+      filter 0.35s ease,
+      opacity 0.35s ease,
+      transform 0.35s ease;
+  }
+
+  &:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+// INFINITE ANIMATION
+
+@keyframes marquee-scroll {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+// TABLET
+
+@media (max-width: 1024px) {
+
+  .client-logo {
+    width: 220px;
+    height: 130px;
+
+    img {
+      width: 175px;
+      height: 90px;
+    }
+  }
+
+}
+
+// MOBILE
+
+@media (max-width: 768px) {
+
+  .clients-section {
+    padding: 65px 0;
+  }
+
+  .clients-heading {
+    margin-bottom: 45px;
+  }
+
+  .client-logo {
+    width: 185px;
+    height: 115px;
+
+    padding: 15px 20px;
+
+    img {
+      width: 145px;
+      height: 75px;
+    }
+  }
+
+  .marquee-track {
+    animation-duration: 28s;
+  }
+
+}
+
+// SMALL MOBILE
+
+@media (max-width: 480px) {
+
+  .client-logo {
+    width: 160px;
+    height: 100px;
+
+    img {
+      width: 130px;
+      height: 65px;
+    }
+  }
+
+}
+
+// REDUCED MOTION
+
+@media (prefers-reduced-motion: reduce) {
+
+  .marquee-track {
+    animation: none;
+  }
+
 }
