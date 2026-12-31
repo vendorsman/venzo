@@ -1,0 +1,287 @@
+```html
+<section class="contact-page">
+
+    <!-- LEFT INTRO SECTION -->
+    <div class="contact-intro">
+
+        <div class="intro-content">
+
+            <span class="eyebrow">
+                <span class="eyebrow-line"></span>
+                VENDORSMAN · LET'S CONNECT
+            </span>
+
+            <h1>
+                Let's build
+                <span>something better.</span>
+            </h1>
+
+            <p class="intro-description">
+                Have a question about our products or looking for a
+                smarter way to manage your business? Our team is
+                ready to help you find the right solution.
+            </p>
+
+            <div class="contact-divider"></div>
+
+            <div class="contact-info">
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div>
+                        <h3>Let's have a conversation</h3>
+                        <p>
+                            Tell us what you need. We'll help you
+                            find the right solution for your business.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h3>Explore our products</h3>
+                        <p>
+                            Discover how Vendorsman can simplify
+                            your everyday business operations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <div>
+                        <h3>We're here to help</h3>
+                        <p>
+                            Share your requirements and let's
+                            take the next step together.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="intro-bottom">
+            <div class="bottom-mark">V.</div>
+            <div>
+                <strong>VENDORSMAN</strong>
+                <span>ONE PLATFORM. BETTER POSSIBILITIES.</span>
+            </div>
+        </div>
+
+        <div class="intro-decoration"></div>
+
+    </div>
+
+
+    <!-- RIGHT FORM SECTION -->
+    <div class="contact-form-section">
+
+        <div class="form-container">
+
+            <div class="form-heading">
+
+                <span class="form-label">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    SEND AN ENQUIRY
+                </span>
+
+                <h2>Tell us what you <span>have in mind.</span></h2>
+
+                <p>
+                    Complete the form below. Our team will get
+                    back to you regarding your enquiry.
+                </p>
+
+            </div>
+
+
+            @if (!submitted) {
+
+            <form #contactForm="ngForm" (ngSubmit)="submitForm()">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Full Name <span>*</span></label>
+
+                        <input
+                            type="text"
+                            name="fullName"
+                            [(ngModel)]="enquiry.fullName"
+                            placeholder="Enter your full name"
+                            required
+                            minlength="3"
+                            #fullName="ngModel">
+
+                        @if (fullName.invalid && fullName.touched) {
+                            <small>Please enter your name.</small>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label>Business Email <span>*</span></label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            [(ngModel)]="enquiry.email"
+                            placeholder="name@company.com"
+                            required
+                            email
+                            #email="ngModel">
+
+                        @if (email.invalid && email.touched) {
+                            <small>Enter a valid email address.</small>
+                        }
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Company Name</label>
+
+                        <input
+                            type="text"
+                            name="company"
+                            [(ngModel)]="enquiry.company"
+                            placeholder="Your company name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Interested Product <span>*</span></label>
+
+                        <select
+                            name="product"
+                            [(ngModel)]="enquiry.product"
+                            required
+                            #product="ngModel">
+
+                            <option value="" disabled>Select a product</option>
+                            <option value="Hostel Management System">
+                                Hostel Management System
+                            </option>
+                            <option value="Employee Management System">
+                                Employee Management System
+                            </option>
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                        @if (product.invalid && product.touched) {
+                            <small>Please select a product.</small>
+                        }
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label>Enquiry Type <span>*</span></label>
+
+                    <select
+                        name="subject"
+                        [(ngModel)]="enquiry.subject"
+                        required
+                        #subject="ngModel">
+
+                        <option value="" disabled>Select enquiry type</option>
+                        <option value="Product Information">Product Information</option>
+                        <option value="Request a Demo">Request a Demo</option>
+                        <option value="Pricing">Pricing</option>
+                        <option value="Partnership">Partnership</option>
+                        <option value="Technical Support">Technical Support</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                    @if (subject.invalid && subject.touched) {
+                        <small>Please select an enquiry type.</small>
+                    }
+                </div>
+
+
+                <div class="form-group">
+                    <label>Your Message <span>*</span></label>
+
+                    <textarea
+                        name="message"
+                        [(ngModel)]="enquiry.message"
+                        placeholder="Tell us about your requirements..."
+                        rows="5"
+                        required
+                        minlength="10"
+                        #message="ngModel"></textarea>
+
+                    @if (message.invalid && message.touched) {
+                        <small>Please enter at least 10 characters.</small>
+                    }
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                    [disabled]="contactForm.invalid">
+
+                    <span>Send Enquiry</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+                <p class="form-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Your information will only be used to respond to your enquiry.
+                </p>
+
+            </form>
+
+            } @else {
+
+            <div class="success-message">
+
+                <div class="success-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+
+                <span class="success-label">ENQUIRY RECEIVED</span>
+
+                <h2>Thank you for reaching out!</h2>
+
+                <p>
+                    Your form has been submitted in this demo.
+                    We'll be happy to connect with you.
+                </p>
+
+                <button
+                    class="submit-btn"
+                    type="button"
+                    (click)="submitted = false">
+
+                    <span>Send Another Enquiry</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>

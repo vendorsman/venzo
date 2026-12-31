@@ -1,0 +1,298 @@
+
+<main class="blog-page">
+
+  <!-- HERO -->
+  <section class="blog-hero">
+
+    <div class="blog-hero-top">
+      <a routerLink="/" class="blog-brand">
+        <span class="brand-mark">V</span>
+        <span>VENDORSMAN</span>
+      </a>
+
+      <span class="hero-index">IDEAS / INSIGHTS / PERSPECTIVES</span>
+    </div>
+
+    <div class="blog-hero-content">
+
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="eyebrow-line"></span>
+          THE VENDORSMAN JOURNAL
+        </span>
+
+        <h1>
+          A fresh perspective
+          <span>on the way we work</span>
+        </h1>
+
+        <p class="hero-description">
+          Discover ideas, technology and perspectives shaping
+          smarter businesses and better ways of working
+        </p>
+
+        <button class="hero-button" (click)="scrollToArticles()">
+          Explore articles
+          <i class="fa-solid fa-arrow-down"></i>
+        </button>
+      </div>
+
+      <div class="hero-visual">
+
+        <div class="visual-topline">
+          <span>OUR POINT OF VIEW</span>
+          <span>01 — 26</span>
+        </div>
+
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+
+        <div class="visual-center">
+          <span class="center-symbol">V.</span>
+          <span class="center-caption">THINK BEYOND</span>
+        </div>
+
+        <div class="visual-card think-card">
+          <span class="visual-card-icon">
+            <i class="fa-regular fa-lightbulb"></i>
+          </span>
+          <div>
+            <strong>THINK</strong>
+            <small>Ideas that inspire</small>
+          </div>
+        </div>
+
+        <div class="visual-card build-card">
+          <span class="visual-card-icon">
+            <i class="fa-solid fa-cube"></i>
+          </span>
+          <div>
+            <strong>BUILD</strong>
+            <small>Solutions that matter</small>
+          </div>
+        </div>
+
+        <div class="visual-bottomline">
+          <span>IDEAS INTO ACTION</span>
+          <span>EST. VENDORSMAN</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="hero-bottom">
+      <span>IDEAS · INSIGHTS · INNOVATION</span>
+     
+    </div>
+
+  </section>
+
+
+  <!-- FEATURED ARTICLE -->
+
+
+
+  <!-- LATEST ARTICLES -->
+  <section class="articles-section" id="latest-articles">
+
+    <div class="section-heading reveal">
+      <div>
+        <span class="section-label">THE JOURNAL</span>
+        <h2>Explore our thinking</h2>
+        <p class="section-description">
+          Fresh ideas and practical perspectives for a changing business world
+        </p>
+      </div>
+
+      <span class="section-number">02 / DISCOVER</span>
+    </div>
+
+    <!-- CATEGORY FILTER -->
+    <div class="category-filter reveal">
+
+      <button
+        *ngFor="let category of categories"
+        [class.active]="activeCategory === category"
+        (click)="selectCategory(category)"
+      >
+        {{ category }}
+      </button>
+
+    </div>
+
+
+    <!-- ARTICLE GRID -->
+    <div class="articles-grid">
+
+      <article
+        class="article-card reveal"
+        *ngFor="let article of filteredArticles"
+        (click)="openArticle(article)"
+      >
+
+        <div class="article-image">
+          <img [src]="article.image" [alt]="article.title">
+
+          <span class="image-category">{{ article.category }}</span>
+
+          <span class="image-arrow">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </span>
+        </div>
+
+        <div class="article-card-content">
+
+          <div class="article-meta">
+            <span>{{ article.date }}</span>
+            <span>{{ article.readTime }}</span>
+          </div>
+
+          <h3>{{ article.title }}</h3>
+
+          <p>{{ article.description }}</p>
+
+          <div class="article-card-footer">
+            <span class="article-author">{{ article.author }}</span>
+
+            <span class="article-read">
+              Read article
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" *ngIf="filteredArticles.length === 0">
+      <i class="fa-regular fa-folder-open"></i>
+      <h3>No articles found</h3>
+      <p>There are no articles in this category yet</p>
+    </div>
+
+  </section>
+
+
+  <!-- EDITORIAL BANNER -->
+  <section class="editorial-banner reveal">
+
+    <div class="editorial-number">03</div>
+
+    <div class="editorial-content">
+      <span class="section-label">A DIFFERENT PERSPECTIVE</span>
+
+      <h2>
+        Better thinking
+        <span>builds better business</span>
+      </h2>
+
+      <p>
+        The future belongs to businesses that stay curious,
+        adapt with purpose and keep moving forward
+      </p>
+    </div>
+
+    <div class="editorial-decoration">
+      <span>THINK</span>
+      <span>CREATE</span>
+      <span>GROW</span>
+    </div>
+
+  </section>
+
+
+  <!-- BOTTOM CTA -->
+  <section class="blog-cta reveal">
+
+    <div class="cta-content">
+      <span class="section-label">LET'S CONNECT</span>
+
+      <h2>
+        Have an idea
+        <span>worth exploring?</span>
+      </h2>
+
+      <p>
+        Let's turn meaningful conversations into meaningful progress
+      </p>
+
+      <a routerLink="/lets-connect" class="cta-button">
+        Start a conversation
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+
+    <div class="cta-mark">V.</div>
+
+  </section>
+
+
+  <!-- ARTICLE DETAIL -->
+  <ng-container *ngIf="selectedArticle">
+
+    <section class="blog-detail">
+
+      <button class="back-button" (click)="backToArticles()">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to journal
+      </button>
+
+      <div class="detail-header">
+
+        <div class="article-meta">
+          <span>{{ selectedArticle.category }}</span>
+          <span>{{ selectedArticle.date }}</span>
+          <span>{{ selectedArticle.readTime }}</span>
+        </div>
+
+        <h1>{{ selectedArticle.title }}</h1>
+
+        <p>{{ selectedArticle.description }}</p>
+
+        <div class="detail-author">
+          <span class="author-avatar">V</span>
+          <div>
+            <strong>{{ selectedArticle.author }}</strong>
+            <small>Vendorsman Editorial Team</small>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="detail-cover">
+        <img [src]="selectedArticle.image" [alt]="selectedArticle.title">
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-body-label">
+          <span>THE STORY</span>
+          <span>VENDORSMAN JOURNAL</span>
+        </div>
+
+        <div class="detail-paragraphs">
+          <p *ngFor="let paragraph of selectedArticle.content">
+            {{ paragraph }}
+          </p>
+        </div>
+      </div>
+
+      <div class="detail-contact">
+        <span class="section-label">KEEP THE CONVERSATION GOING</span>
+        <h2>Let's build something better</h2>
+        <a routerLink="/lets-connect" class="cta-button">
+          Connect with us
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+    </section>
+
+  </ng-container>
+
+</main>

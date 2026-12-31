@@ -1,0 +1,265 @@
+
+/* =====================================
+   DIFFERENCE SECTION
+===================================== */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.difference-section {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #08090c;
+  color: #ffffff;
+
+  box-sizing: border-box;
+
+  // Avoid paint containment and clipping
+  // around the GSAP pinned section.
+}
+
+/* =====================================
+   CONTENT
+===================================== */
+
+.difference-content {
+  position: relative;
+
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+  padding: 40px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+/* =====================================
+   EYEBROW
+===================================== */
+
+.difference-label {
+  margin: 0 0 48px;
+
+  font-family: 'Inter', sans-serif;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 3.5px;
+
+  line-height: 1.5;
+
+  color: #9296a1;
+
+  text-transform: uppercase;
+
+  will-change: opacity, transform;
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.difference-heading {
+  position: relative;
+
+  width: 100%;
+  max-width: 1250px;
+
+  margin: 0;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-family: 'Manrope', sans-serif;
+
+  font-size: clamp(42px, 6.2vw, 88px);
+
+  font-weight: 700;
+
+  letter-spacing: -0.065em;
+
+  line-height: 1.15;
+
+  color: #ffffff;
+}
+
+/* =====================================
+   LEFT TEXT
+===================================== */
+
+.left-copy {
+  display: block;
+
+  text-align: right;
+
+  padding-right: 0.2em;
+
+  white-space: nowrap;
+
+  will-change: transform, opacity;
+}
+
+/* =====================================
+   CENTER US
+===================================== */
+
+.us-word {
+  position: relative;
+
+  display: inline-block;
+
+  color: #ff783f;
+
+  font-family: 'Manrope', sans-serif;
+
+  font-weight: 800;
+
+  letter-spacing: -0.075em;
+
+  line-height: 1;
+
+  transform-origin: center center;
+
+  will-change: transform;
+
+  z-index: 2;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =====================================
+   RIGHT TEXT
+===================================== */
+
+.right-copy {
+  display: block;
+
+  text-align: left;
+
+  padding-left: 0.2em;
+
+  white-space: nowrap;
+
+  will-change: transform, opacity;
+}
+
+/* =====================================
+   DESCRIPTION
+===================================== */
+
+.difference-description {
+  max-width: 530px;
+
+  margin: 38px auto 0;
+
+  font-family: 'Inter', sans-serif;
+
+  font-size: 16px;
+  font-weight: 400;
+
+  line-height: 1.85;
+
+  color: #a0a3ad;
+
+  will-change: opacity, transform;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+
+  .difference-heading {
+    font-size: clamp(38px, 6.5vw, 65px);
+  }
+
+  .difference-content {
+    padding: 30px;
+  }
+
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+
+  .difference-section {
+    min-height: 100svh;
+  }
+
+  .difference-content {
+    padding: 24px 18px;
+  }
+
+  .difference-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    margin-bottom: 38px;
+  }
+
+  .difference-heading {
+    font-size: clamp(28px, 6.5vw, 48px);
+
+    letter-spacing: -0.055em;
+  }
+
+  .difference-description {
+    max-width: 360px;
+
+    margin-top: 30px;
+
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 420px) {
+
+  .difference-heading {
+    font-size: clamp(24px, 6.5vw, 30px);
+  }
+
+  .difference-label {
+    letter-spacing: 1.5px;
+  }
+
+  .difference-description {
+    font-size: 13px;
+  }
+
+}

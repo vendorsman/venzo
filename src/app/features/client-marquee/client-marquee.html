@@ -1,0 +1,24 @@
+<section class="clients-section">
+  <div class="marquee-wrapper">
+
+    <div class="marquee-track">
+
+      <!-- FIRST SET -->
+      @for (client of clients; track client.name) {
+        <div class="client-logo">
+          <img [src]="client.logo" [alt]="client.name + ' logo'">
+        </div>
+      }
+
+      <!-- DUPLICATE SET FOR INFINITE LOOP -->
+      @for (client of clients; track client.name + '-duplicate') {
+        <div class="client-logo" aria-hidden="true">
+          <img [src]="client.logo" alt="">
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+</section>

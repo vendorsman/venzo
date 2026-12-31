@@ -1,0 +1,157 @@
+
+<section class="services-section">
+
+  <div class="services-container">
+
+    <!-- SECTION HEADING -->
+    <div class="section-heading">
+
+      <span class="section-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Our Service
+      </span>
+
+      <h2>
+        Technology That Moves
+        <span>Business Forward.</span>
+      </h2>
+
+      <p>
+        From innovative digital products to enterprise technology
+        services, we create intelligent solutions that help
+        businesses evolve, perform and grow.
+      </p>
+
+    </div>
+
+
+    <!-- SERVICES GRID -->
+    <div class="services-grid">
+
+      @for (service of visibleServices; track service.number) {
+
+        <article class="service-card">
+
+          <!-- IMAGE -->
+          <div class="service-image">
+
+            <img
+              [src]="service.image"
+              [alt]="service.title"
+              loading="lazy"
+            >
+
+            <div class="image-overlay"></div>
+
+            <span class="service-number">
+              {{ service.number }}
+            </span>
+
+            <div class="service-icon">
+              {{ service.icon }}
+            </div>
+
+            <span class="image-category">
+              TECHNOLOGY SOLUTIONS
+            </span>
+
+          </div>
+
+
+          <!-- CONTENT -->
+          <div class="card-content">
+
+            <h3>
+              {{ service.title }}
+            </h3>
+
+            <p>
+              {{ service.description }}
+            </p>
+
+            <a
+              routerLink="/services"
+              class="service-link"
+              [attr.aria-label]="'Explore ' + service.title"
+            >
+              <span>Explore Service</span>
+              <span class="link-arrow">↗</span>
+            </a>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+
+    <!-- VIEW MORE / LESS -->
+    <div class="view-more-wrapper">
+
+      <button
+        type="button"
+        class="view-more-btn"
+        (click)="toggleServices()"
+        [attr.aria-expanded]="showAllServices"
+      >
+
+        <span>
+          {{ showAllServices ? 'View Less' : 'Explore All Services' }}
+        </span>
+
+        <span class="button-arrow">
+          {{ showAllServices ? '↑' : '↓' }}
+        </span>
+
+      </button>
+
+      <p class="view-more-hint">
+        {{
+          showAllServices
+            ? 'Showing all our technology capabilities'
+            : 'Discover more of our capabilities'
+        }}
+      </p>
+
+    </div>
+
+
+    <!-- BOTTOM CTA -->
+    <div class="services-bottom-cta">
+
+      <div class="cta-glow"></div>
+
+      <div class="cta-content">
+
+        <span class="cta-eyebrow">
+          HAVE A PROJECT IN MIND?
+        </span>
+
+        <h3>
+          Your vision.
+          <span>Our technology.</span>
+          One powerful solution.
+        </h3>
+
+        <p>
+          Let's discuss your ideas and build something
+          meaningful together.
+        </p>
+
+      </div>
+
+      <a routerLink="/contact" class="cta-button">
+
+        Let's Talk
+
+        <span>↗</span>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>

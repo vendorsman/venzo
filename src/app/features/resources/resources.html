@@ -1,0 +1,483 @@
+<main class="resources-page">
+
+    <!-- RESOURCES LANDING PAGE -->
+    <ng-container *ngIf="!selectedResource">
+
+        <!-- HERO -->
+        <section class="resource-hero">
+            <div class="hero-network">
+                <span class="network-line line-one"></span>
+                <span class="network-line line-two"></span>
+                <span class="network-line line-three"></span>
+                <span class="network-line line-four"></span>
+                <span class="network-dot dot-one"></span>
+                <span class="network-dot dot-two"></span>
+                <span class="network-dot dot-three"></span>
+                <span class="network-dot dot-four"></span>
+            </div>
+
+            <div class="page-container hero-container">
+
+                <div class="breadcrumb">
+                    <a routerLink="/">Home</a>
+                    <span>/</span>
+                    <span>Resources</span>
+                </div>
+
+                <div class="hero-heading">
+                    <span class="eyebrow">VENDORSMAN KNOWLEDGE CENTRE</span>
+
+                    <h1>
+                        Knowledge that
+                        <span>moves work forward</span>
+                    </h1>
+
+                    <p>
+                        Explore practical guides, business insights and useful tools
+                        to make everyday business decisions clearer
+                    </p>
+                </div>
+
+                <div class="hero-bottom">
+                    <span>IDEAS · KNOWLEDGE · PRACTICAL THINKING</span>
+                    <button type="button" class="hero-explore-link"
+                        (click)="$event.preventDefault(); $event.stopPropagation(); scrollToCollections()">
+                        EXPLORE RESOURCES
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- INTRODUCTION -->
+        <section class="resource-intro page-container">
+
+            <div class="intro-label">
+                <span class="section-number">01</span>
+                <span class="eyebrow">A SPACE FOR BETTER UNDERSTANDING</span>
+            </div>
+
+            <div class="intro-content">
+                <h2>
+                    Learn something useful
+                    <span>Make your next move clearer</span>
+                </h2>
+
+                <p>
+                    Business decisions become easier when the right information
+                    is within reach. Explore ideas and practical knowledge
+                    around people, processes and technology
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- COLLECTIONS -->
+        <section class="resource-collections" id="resource-collections">
+
+            <div class="page-container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">EXPLORE BY INTEREST</span>
+                        <h2>Knowledge, organised</h2>
+                        <p>Choose a collection to find relevant information</p>
+                    </div>
+
+                    <span class="section-number">02 / COLLECTIONS</span>
+                </div>
+
+                <div class="collection-list">
+
+                    <button type="button" class="collection-item" *ngFor="let category of categories; let i = index"
+                        [class.collection-active]="activeCategory === category" (click)="showCategory(category)">
+                        <span class="collection-index">
+                            {{ (i + 1).toString().padStart(2, '0') }}
+                        </span>
+
+                        <span class="collection-name">
+                            {{ category === 'All' ? 'All resources' : category }}
+                        </span>
+
+                        <span class="collection-description">
+                            <ng-container [ngSwitch]="category">
+                                <span *ngSwitchCase="'All'">
+                                    Browse the complete knowledge library
+                                </span>
+                                <span *ngSwitchCase="'Guides'">
+                                    Step-by-step explanations and practical learning
+                                </span>
+                                <span *ngSwitchCase="'Research'">
+                                    Business perspectives and operational insights
+                                </span>
+                                <span *ngSwitchCase="'Templates'">
+                                    Frameworks and checklists for everyday work
+                                </span>
+                                <span *ngSwitchCase="'Product knowledge'">
+                                    Understand software and business capabilities
+                                </span>
+                                <span *ngSwitchCase="'Webinars'">
+                                    Learning sessions and expert discussions
+                                </span>
+                                <span *ngSwitchCase="'Glossary'">
+                                    Clear explanations of business and technology terms
+                                </span>
+                            </ng-container>
+                        </span>
+
+                        <span class="collection-arrow">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- FEATURED RESOURCE -->
+        <section class="featured-resource-section">
+
+            <div class="page-container featured-layout">
+
+                <div class="featured-visual">
+                    <img [src]="featuredResource.image" [alt]="featuredResource.title">
+
+                    <span class="featured-tag">EDITOR'S PICK</span>
+
+                    <div class="featured-image-caption">
+                        <span>VENDORSMAN KNOWLEDGE</span>
+                        <span>01 / 01</span>
+                    </div>
+                </div>
+
+                <div class="featured-copy">
+
+                    <span class="eyebrow">FEATURED GUIDE</span>
+
+                    <h2>
+                        A practical guide to
+                        <span>digital transformation</span>
+                    </h2>
+
+                    <p>
+                        Understand how to review existing processes, identify
+                        opportunities and introduce technology with a clear
+                        business purpose
+                    </p>
+
+                    <div class="featured-meta">
+                        <span>
+                            <i class="fa-regular fa-file-lines"></i>
+                            {{ featuredResource.type }}
+                        </span>
+
+                        <span>
+                            <i class="fa-regular fa-clock"></i>
+                            {{ featuredResource.readTime }}
+                        </span>
+                    </div>
+
+                    <button type="button" class="text-link" (click)="openResource(featuredResource)">
+                        Read the guide
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- RESOURCE LIBRARY -->
+        <section class="resource-library" id="resource-library">
+
+            <div class="page-container">
+
+                <div class="section-heading library-heading">
+                    <div>
+                        <span class="eyebrow">THE KNOWLEDGE LIBRARY</span>
+                        <h2>Explore the library</h2>
+                        <p>Useful information for the way businesses work</p>
+                    </div>
+
+                    <span class="section-number">03 / LIBRARY</span>
+                </div>
+
+
+                <!-- FILTER AND SEARCH -->
+                <div class="library-toolbar">
+
+                    <div class="filter-tabs">
+                        <button type="button" *ngFor="let category of categories"
+                            [class.active]="activeCategory === category" (click)="selectCategory(category)">
+                            {{ category }}
+                        </button>
+                    </div>
+
+                    <label class="resource-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text" placeholder="Search the library" aria-label="Search resources"
+                            [(ngModel)]="searchTerm">
+
+                        <button *ngIf="searchTerm" type="button" aria-label="Clear search" (click)="searchTerm = ''">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </label>
+
+                </div>
+
+
+                <!-- RESOURCE LIST -->
+                <div class="resource-list">
+
+                    <article class="resource-row" *ngFor="let resource of filteredResources; let i = index"
+                        (click)="openResource(resource)" tabindex="0" role="button"
+                        (keydown.enter)="openResource(resource)" (keydown.space)="openResource(resource)">
+
+                        <div class="resource-row-index">
+                            {{ (i + 1).toString().padStart(2, '0') }}
+                        </div>
+
+                        <div class="resource-row-image">
+                            <img [src]="resource.image" [alt]="resource.title">
+                        </div>
+
+                        <div class="resource-row-content">
+
+                            <div class="row-meta">
+                                <span>{{ resource.category }}</span>
+                                <span>{{ resource.type }}</span>
+                            </div>
+
+                            <h3>{{ resource.title }}</h3>
+
+                            <p>{{ resource.description }}</p>
+
+                            <span class="row-read-time">
+                                <i class="fa-regular fa-clock"></i>
+                                {{ resource.readTime }}
+                            </span>
+
+                        </div>
+
+                        <span class="resource-row-arrow">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+
+                    </article>
+
+                </div>
+
+
+                <div class="empty-state" *ngIf="filteredResources.length === 0">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <h3>No matching resources</h3>
+
+                    <p>Try a different keyword or choose another collection</p>
+
+                    <button type="button" class="text-link" (click)="activeCategory = 'All'; searchTerm = ''">
+                        View all resources
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLOSING STATEMENT -->
+        <section class="resource-note">
+
+            <div class="page-container note-layout">
+
+                <span class="note-mark">V</span>
+
+                <div class="note-heading">
+                    <span class="eyebrow">THE VENDORSMAN APPROACH</span>
+
+                    <h2>
+                        Understand the work
+                        <span>Improve the way it happens</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Better technology begins with a clear understanding
+                    of the people and processes behind every business
+                </p>
+
+            </div>
+
+        </section>
+
+    </ng-container>
+
+
+    <!-- RESOURCE DETAIL -->
+    <ng-container *ngIf="selectedResource">
+
+        <section class="resource-detail-hero">
+
+            <div class="hero-network detail-network">
+                <span class="network-line line-one"></span>
+                <span class="network-line line-two"></span>
+                <span class="network-line line-three"></span>
+                <span class="network-dot dot-one"></span>
+                <span class="network-dot dot-two"></span>
+            </div>
+
+            <div class="page-container detail-hero-content">
+
+                <div class="breadcrumb">
+                    <a routerLink="/">Home</a>
+                    <span>/</span>
+                    <button type="button" (click)="backToResources()">
+                        Resources
+                    </button>
+                    <span>/</span>
+                    <span>{{ selectedResource.category }}</span>
+                </div>
+
+                <span class="eyebrow">{{ selectedResource.type }}</span>
+
+                <h1>{{ selectedResource.title }}</h1>
+
+                <p>{{ selectedResource.description }}</p>
+
+                <div class="detail-meta">
+                    <span>{{ selectedResource.category }}</span>
+                    <span>{{ selectedResource.readTime }}</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- READING AREA -->
+        <section class="resource-reading page-container">
+
+            <article class="reading-content">
+
+                <div class="reading-cover">
+                    <img [src]="selectedResource.image" [alt]="selectedResource.title">
+                </div>
+
+                <div class="reading-intro">
+
+                    <span class="eyebrow">OVERVIEW</span>
+
+                    <p>
+                        This resource brings together useful information,
+                        practical considerations and clear steps to help
+                        you understand the subject
+                    </p>
+
+                </div>
+
+
+                <section class="reading-section" *ngFor="let section of selectedResource.sections" [id]="section.id">
+
+                    <span class="reading-section-label">
+                        {{ section.heading }}
+                    </span>
+
+                    <h2>{{ section.heading }}</h2>
+
+                    <p *ngFor="let paragraph of section.paragraphs">
+                        {{ paragraph }}
+                    </p>
+
+                    <ul *ngIf="section.points?.length">
+
+                        <li *ngFor="let point of section.points">
+                            <span class="list-marker"></span>
+                            <span>{{ point }}</span>
+                        </li>
+
+                    </ul>
+
+                </section>
+
+
+                <div class="reading-end">
+
+                    <span class="eyebrow">CONTINUE EXPLORING</span>
+
+                    <h2>Keep building your knowledge</h2>
+
+                    <p>
+                        Explore more practical information and ideas
+                        from the Vendorsman knowledge library
+                    </p>
+
+                    <button type="button" class="text-link" (click)="backToResources()">
+                        Browse more resources
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- STICKY TABLE OF CONTENTS -->
+            <aside class="reading-sidebar">
+
+                <div class="sidebar-inner">
+
+                    <div class="sidebar-heading">
+                        <span>IN THIS RESOURCE</span>
+                        <i class="fa-solid fa-list"></i>
+                    </div>
+
+                    <nav class="contents-navigation">
+
+                        <!-- Moving orange highlight -->
+                        <span class="active-nav-indicator"
+                            [style.transform]="'translateY(' + (activeSectionIndex * 46) + 'px)'"></span>
+
+                        <button type="button" *ngFor="let section of selectedResource.sections"
+                            [class.active]="activeSection === section.id" (click)="scrollToSection(section.id)">
+                            <span class="contents-dot"></span>
+                            {{ section.heading }}
+                        </button>
+
+                    </nav>
+                    <div class="sidebar-help">
+
+                        <span class="eyebrow">VENDORSMAN SOLUTIONS</span>
+
+                        <h3>Technology that supports everyday work</h3>
+
+                        <p>
+                            Explore solutions designed around practical
+                            business needs
+                        </p>
+
+                        <a routerLink="/products/hostel-management">
+                            Explore our solutions
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </ng-container>
+
+</main>

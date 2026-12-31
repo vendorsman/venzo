@@ -1,0 +1,116 @@
+
+<section class="faq-section">
+
+  <div class="faq-container">
+
+    <!-- SECTION INTRO -->
+    <div class="faq-intro">
+      <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+
+      <h2>
+        Everything you need
+        <span>to know.</span>
+      </h2>
+
+      <p>
+        Find answers to common questions about our services,
+        solutions, technology, and how we work.
+      </p>
+    </div>
+
+    <!-- FAQ CONTENT -->
+    <div class="faq-layout">
+
+      <!-- LEFT CATEGORY NAVIGATION -->
+      <div class="faq-categories">
+
+        @for (category of faqCategories; track category.id) {
+          <button
+            class="faq-category"
+            [class.active]="activeCategory === category.id"
+            (click)="selectCategory(category.id)"
+          >
+            <span>{{ category.title }}</span>
+
+            <span class="category-arrow">↗</span>
+          </button>
+        }
+
+      </div>
+
+      <!-- RIGHT FAQ CONTENT -->
+      <div class="faq-content">
+
+        <div class="faq-content-header">
+          <span class="faq-label">EXPLORE</span>
+
+          <h3>
+            {{ getActiveCategory()?.title }}
+          </h3>
+
+          <p>
+            {{ getActiveCategory()?.description }}
+          </p>
+        </div>
+
+        <!-- QUESTIONS -->
+        <div class="faq-list">
+
+          @for (
+            faq of getActiveCategory()?.questions;
+            track faq.question;
+            let i = $index
+          ) {
+
+            <div
+              class="faq-item"
+              [class.open]="activeQuestion === i"
+            >
+
+              <button
+                class="faq-question"
+                (click)="toggleQuestion(i)"
+                [attr.aria-expanded]="activeQuestion === i"
+              >
+
+                <span class="question-number">
+                  {{ (i + 1).toString().padStart(2, '0') }}
+                </span>
+
+                <span class="question-text">
+                  {{ faq.question }}
+                </span>
+
+                <span class="faq-icon">
+                  {{ activeQuestion === i ? '−' : '+' }}
+                </span>
+
+              </button>
+
+              @if (activeQuestion === i) {
+                <div class="faq-answer">
+                  <p>{{ faq.answer }}</p>
+                </div>
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+        <!-- BOTTOM CTA -->
+        <div class="faq-bottom">
+          <p>Still have questions?</p>
+          <a routerLink="/contact">
+            Talk to our team <span>↗</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

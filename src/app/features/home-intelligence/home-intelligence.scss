@@ -1,0 +1,70 @@
+.intelligence-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+}
+
+.intelligence-sticky {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intelligence-heading {
+  width: 100%;
+  max-width: 1100px;
+
+  margin: 0;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  text-align: center;
+
+  font-size: clamp(32px, 5vw, 68px);
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1.2;
+
+  color: #171717;
+}
+
+.heading-text {
+  display: inline-block;
+}
+
+.changing-word {
+  display: inline-block;
+  min-width: 4.5em;
+  text-align: left;
+  color: #f07828;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .intelligence-heading {
+    font-size: clamp(30px, 7vw, 48px);
+    letter-spacing: -1px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .intelligence-heading {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+}

@@ -1,0 +1,95 @@
+
+<section
+  class="hero-section"
+  (click)="onHeroClick($event)"
+>
+
+  <!-- FULL HERO NETWORK CANVAS -->
+  <canvas
+    #networkCanvas
+    class="network-canvas"
+    aria-hidden="true"
+  ></canvas>
+
+  <!-- HERO CONTENT -->
+  <div class="hero-container">
+
+    <div class="hero-content">
+
+      <span class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        TECHNOLOGY. INNOVATION. GROWTH.
+      </span>
+
+      <h1>
+        Transforming Ideas
+        <br />
+
+        Into
+        <span class="highlight-text">
+          Intelligent Solutions.
+        </span>
+      </h1>
+
+      <p class="hero-description">
+        Empowering businesses with innovative technology,
+        intelligent automation and scalable digital solutions
+        that move your business forward.
+      </p>
+
+      <div class="hero-actions">
+
+        <a
+          routerLink="/solutions"
+          class="primary-btn"
+          data-no-node
+        >
+          Explore Solutions
+          <span class="btn-arrow">↗</span>
+        </a>
+
+        <a
+          routerLink="/contact"
+          class="secondary-btn"
+          data-no-node
+        >
+          Let's Talk
+          <span class="btn-arrow">↗</span>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- OPTIONAL RIGHT SIDE CONTENT -->
+    <div class="hero-side-content">
+
+      <div class="hero-side-line"></div>
+
+      <span>BUILDING WHAT'S NEXT</span>
+
+      <p>
+        Connecting technology,
+        people and possibilities.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM LABEL -->
+  <div class="hero-bottom">
+
+    <span>INNOVATE</span>
+
+    <span class="bottom-divider"></span>
+
+    <span>CONNECT</span>
+
+    <span class="bottom-divider"></span>
+
+    <span>EVOLVE</span>
+
+  </div>
+
+</section>

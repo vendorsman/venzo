@@ -1,0 +1,80 @@
+<section class="testimonials-section">
+
+    <div class="section-container">
+
+        <!-- SECTION HEADING -->
+        <div class="center-heading">
+
+            <span class="eyebrow">CLIENT EXPERIENCES</span>
+
+            <h2>
+                Trusted partnerships.
+                <span>Meaningful results.</span>
+            </h2>
+
+            <p>
+                Strong partnerships are built on trust, collaboration
+                and technology that makes a difference.
+            </p>
+
+        </div>
+
+        <!-- TESTIMONIAL CARDS -->
+        <div class="testimonial-grid">
+
+            @for (testimonial of testimonials; track testimonial.name; let i = $index) {
+
+            <article class="testimonial-card" #testimonialCard [class.active]="i === 3 && testimonial.isVisible"
+                [class.more-card]="i === 3">
+
+                <!-- QUOTE ICON -->
+                <div class="quote-mark">“</div>
+
+                <!-- TESTIMONIAL TEXT -->
+                <p class="typed-quote">
+
+                    @if (i === 3) {
+
+                    <span class="animated-text">
+                        {{ testimonial.displayedQuote }}
+                    </span>
+
+                    <span class="typing-cursor"></span>
+
+                    } @else {
+
+                    {{ testimonial.quote }}
+
+                    }
+
+                </p>
+
+                <!-- AUTHOR -->
+                <div class="testimonial-author">
+
+                    <div class="author-avatar">
+                        {{ testimonial.name.charAt(0) }}
+                    </div>
+
+                    <div class="author-details">
+
+                        <strong>{{ testimonial.name }}</strong>
+
+                        <small>{{ testimonial.role }}</small>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTTOM ACCENT -->
+                <div class="card-accent"></div>
+
+            </article>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>

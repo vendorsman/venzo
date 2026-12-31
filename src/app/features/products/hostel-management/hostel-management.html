@@ -1,0 +1,875 @@
+<div class="hostel-page">
+
+    <!-- NAVBAR -->
+    <header class="main-navbar">
+        <div class="navbar-inner">
+
+            <a class="brand" routerLink="/products/sales">
+                <span class="brand-symbol">V</span>
+                <span class="brand-name">Vendorsman</span>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="#overview">Overview</a>
+                <a href="#features">Features</a>
+                <a href="#workflow">How it works</a>
+                <a href="#demo">Product demo</a>
+            </nav>
+
+            <div class="navbar-actions">
+                <a class="nav-contact" routerLink="/get-in-touch">Contact us</a>
+
+                <a class="nav-cta" routerLink="/get-in-touch">
+                    Get started
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+
+            <button class="mobile-menu-button" type="button" (click)="toggleMobileMenu()"
+                aria-label="Toggle navigation">
+                <i [class]="mobileMenuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
+            </button>
+
+        </div>
+
+        @if (mobileMenuOpen) {
+        <div class="mobile-nav">
+            <a href="#overview" (click)="closeMobileMenu()">Overview</a>
+            <a href="#features" (click)="closeMobileMenu()">Features</a>
+            <a href="#workflow" (click)="closeMobileMenu()">How it works</a>
+            <a href="#demo" (click)="closeMobileMenu()">Product demo</a>
+            <a class="nav-contact" routerLink="/get-in-touch">Contact us</a>
+        </div>
+        }
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero-section">
+
+        <div class="hero-container">
+
+            <div class="hero-content hero-content-centered">
+
+                <div class="hero-label">
+                    <span class="label-dot"></span>
+                    SMART HOSTEL MANAGEMENT SOFTWARE
+                </div>
+
+                <h1 class="hero-title">
+                    <span class="headline-line">Every room has a story.</span>
+                    <span class="headline-line headline-accent">
+                        Every detail has a place.
+                    </span>
+                </h1>
+
+                <p class="hero-description">
+                    From the people who make a hostel feel like home to the
+                    operations that keep it running, bring everything together
+                    through one connected management experience.
+                </p>
+
+                <div class="hero-buttons">
+                    <button type="button" class="primary-button" (click)="openTour()">
+                        Explore Vendorsman
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- HOSTEL FEATURES -->
+            <div class="hero-feature-grid">
+
+                <div class="hero-feature-card">
+                    <span><i class="fa-solid fa-users"></i></span>
+                    <strong>Resident management</strong>
+                </div>
+
+                <div class="hero-feature-card">
+                    <span><i class="fa-solid fa-building"></i></span>
+                    <strong>Room allocation</strong>
+                </div>
+
+                <div class="hero-feature-card">
+                    <span><i class="fa-solid fa-wallet"></i></span>
+                    <strong>Fee management</strong>
+                </div>
+
+                <div class="hero-feature-card">
+                    <span><i class="fa-solid fa-calendar-check"></i></span>
+                    <strong>Attendance tracking</strong>
+                </div>
+
+                <div class="hero-feature-card">
+                    <span><i class="fa-solid fa-clipboard-list"></i></span>
+                    <strong>Complaints</strong>
+                </div>
+
+                <div class="hero-feature-card">
+                    <span><i class="fa-solid fa-bell"></i></span>
+                    <strong>Notifications</strong>
+                </div>
+
+                <div class="hero-feature-card">
+                    <span><i class="fa-solid fa-chart-line"></i></span>
+                    <strong>Reports & insights</strong>
+                </div>
+
+                <div class="hero-feature-card">
+                    <span><i class="fa-solid fa-shield-halved"></i></span>
+                    <strong>Administration</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- OVERLAPPING INTRODUCTION -->
+        <div class="hero-intro-card">
+
+            <div class="hero-intro-heading">
+                <span class="section-eyebrow">ONE CONNECTED EXPERIENCE</span>
+
+                <h2>
+                    Hostel management,
+                    <span>thoughtfully connected.</span>
+                </h2>
+            </div>
+
+            <div class="hero-intro-description">
+                <p>
+                    From resident registration to room allocation and fee tracking,
+                    bring every essential operation into one organised experience.
+                </p>
+
+                <p>
+                    Spend less time managing scattered information and more time
+                    creating a better hostel experience.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- OVERVIEW -->
+    <section class="overview-section section-padding" id="overview">
+
+        <div class="section-container">
+
+            <div class="section-heading centered-heading">
+                <span class="section-eyebrow">THE BIG PICTURE</span>
+                <h2>
+                    Everything your hostel needs.
+                    <span>All in one place.</span>
+                </h2>
+                <p>
+                    Bring your daily hostel activities together and replace scattered
+                    records with a connected, organised management experience.
+                </p>
+            </div>
+
+            <div class="overview-grid">
+
+                <div class="overview-card resident-overview">
+                    <div class="overview-card-top">
+                        <span class="overview-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </span>
+                        <span class="overview-number">01</span>
+                    </div>
+                    <h3>Resident management</h3>
+                    <p>
+                        Keep resident information, documents, guardian details and
+                        records organised in one place.
+                    </p>
+                    <div class="overview-visual resident-visual">
+                        <div class="resident-mini-row">
+                            <span class="resident-avatar avatar-one">AK</span>
+                            <div><strong>Arun Kumar</strong><small>HST-1001</small></div>
+                            <span class="active-pill">Active</span>
+                        </div>
+                        <div class="resident-mini-row">
+                            <span class="resident-avatar avatar-two">PM</span>
+                            <div><strong>Priya M</strong><small>HST-1002</small></div>
+                            <span class="active-pill">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-card room-overview">
+                    <div class="overview-card-top">
+                        <span class="overview-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </span>
+                        <span class="overview-number">02</span>
+                    </div>
+                    <h3>Room allocation</h3>
+                    <p>
+                        Manage hostel blocks, rooms, available beds and resident
+                        allocations with better visibility.
+                    </p>
+                    <div class="overview-visual room-visual">
+                        <div class="room-mini-block">
+                            <span>BLOCK A</span>
+                            <strong>82%</strong>
+                            <div class="room-progress"><span style="width:82%"></span></div>
+                        </div>
+                        <div class="room-mini-block">
+                            <span>BLOCK B</span>
+                            <strong>68%</strong>
+                            <div class="room-progress"><span style="width:68%"></span></div>
+                        </div>
+                        <div class="room-mini-block">
+                            <span>BLOCK C</span>
+                            <strong>91%</strong>
+                            <div class="room-progress"><span style="width:91%"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-card fee-overview">
+                    <div class="overview-card-top">
+                        <span class="overview-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </span>
+                        <span class="overview-number">03</span>
+                    </div>
+                    <h3>Fee management</h3>
+                    <p>
+                        Monitor fee collection, payment history, pending amounts and
+                        upcoming payment deadlines.
+                    </p>
+                    <div class="overview-visual fee-visual">
+                        <div class="fee-total">
+                            <span>Total collection</span>
+                            <strong>₹8,40,000</strong>
+                            <small><i class="fa-solid fa-arrow-trend-up"></i> Collection overview</small>
+                        </div>
+                        <div class="fee-bars">
+                            <span style="height:42%"></span>
+                            <span style="height:58%"></span>
+                            <span style="height:48%"></span>
+                            <span style="height:72%"></span>
+                            <span style="height:64%"></span>
+                            <span style="height:92%"></span>
+                            <span style="height:78%"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOW -->
+    <section class="workflow-section section-padding" id="workflow">
+
+        <div class="section-container">
+
+            <div class="workflow-layout">
+
+                <div class="workflow-intro">
+                    <span class="section-eyebrow">A SIMPLER WAY TO MANAGE</span>
+                    <h2>
+                        From daily tasks
+                        <span>to complete control.</span>
+                    </h2>
+                    <p>
+                        Simplify the way your hostel works. Follow a connected process
+                        from resident registration to reporting.
+                    </p>
+                    <a href="/products/contact" class="text-link">
+                        Discover Vendorsman
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="workflow-list">
+
+                    @for (item of workflow; track item.number) {
+                    <div class="workflow-item">
+                        <div class="workflow-number">{{ item.number }}</div>
+                        <div class="workflow-icon">
+                            <i [class]="item.icon"></i>
+                        </div>
+                        <div class="workflow-content">
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.description }}</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square workflow-arrow"></i>
+                    </div>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section section-padding" id="features">
+
+        <div class="section-container">
+
+            <div class="section-heading">
+                <span class="section-eyebrow">POWERFUL CAPABILITIES</span>
+                <h2>
+                    More than management.
+                    <span>A smarter way to operate.</span>
+                </h2>
+                <p>
+                    Every essential hostel operation is brought together to help
+                    administrators work efficiently and stay informed.
+                </p>
+            </div>
+
+            <div class="features-grid">
+
+                @for (feature of features; track feature.title; let i = $index) {
+                <article class="feature-card">
+                    <div class="feature-card-top">
+                        <span class="feature-icon">
+                            <i [class]="feature.icon"></i>
+                        </span>
+                        <span class="feature-index">
+                            {{ (i + 1).toString().padStart(2, '0') }}
+                        </span>
+                    </div>
+
+                    <h3>{{ feature.title }}</h3>
+                    <p>{{ feature.description }}</p>
+
+                    <span class="feature-card-line"></span>
+                </article>
+                }
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ROOM MANAGEMENT -->
+    <section class="showcase-section room-showcase section-padding">
+
+        <div class="section-container showcase-layout">
+
+            <div class="showcase-content">
+                <span class="section-eyebrow">ROOM & BLOCK MANAGEMENT</span>
+
+                <h2>
+                    Every room.
+                    <span>Every allocation.</span>
+                    <br>
+                    Under control.
+                </h2>
+
+                <p>
+                    Get a structured view of your hostel blocks and room availability.
+                    Make room allocation easier and keep occupancy information
+                    organised.
+                </p>
+
+                <ul class="showcase-points">
+                    <li><i class="fa-solid fa-circle-check"></i> Organise rooms by hostel block</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Monitor available and occupied rooms</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Manage resident room allocations</li>
+                    <li><i class="fa-solid fa-circle-check"></i> View occupancy information clearly</li>
+                </ul>
+
+                <a href="/products/contact" class="text-link">
+                    Explore room management
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="showcase-visual room-showcase-visual">
+
+                <div class="room-panel">
+                    <div class="room-panel-heading">
+                        <div>
+                            <small>ROOM MANAGEMENT</small>
+                            <h3>Block overview</h3>
+                        </div>
+                        <span class="panel-menu"><i class="fa-solid fa-ellipsis"></i></span>
+                    </div>
+
+                    <div class="room-panel-summary">
+                        <div>
+                            <strong>62</strong>
+                            <span>Total rooms</span>
+                        </div>
+                        <div>
+                            <strong>14</strong>
+                            <span>Available beds</span>
+                        </div>
+                        <div>
+                            <strong>86%</strong>
+                            <span>Occupancy</span>
+                        </div>
+                    </div>
+
+                    <div class="room-block-list">
+                        @for (block of roomBlocks; track block.name) {
+                        <div class="room-block-row">
+                            <div class="block-symbol" [ngClass]="block.color">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                            <div class="block-details">
+                                <strong>{{ block.name }}</strong>
+                                <small>{{ block.rooms }}</small>
+                                <div class="block-progress">
+                                    <span [ngClass]="block.color" [style.width.%]="block.occupied"></span>
+                                </div>
+                            </div>
+                            <strong class="block-percent">{{ block.occupied }}%</strong>
+                        </div>
+                        }
+                    </div>
+
+                    <div class="room-panel-footer">
+                        <span><i class="fa-solid fa-circle"></i> Occupied</span>
+                        <span><i class="fa-regular fa-circle"></i> Available</span>
+                    </div>
+                </div>
+
+                <div class="showcase-floating-label">
+                    <span><i class="fa-solid fa-check"></i></span>
+                    <div><strong>Allocation updated</strong><small>Room A-204</small></div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEES -->
+    <section class="showcase-section fee-showcase section-padding">
+
+        <div class="section-container showcase-layout reverse-layout">
+
+            <div class="showcase-visual fee-showcase-visual">
+
+                <div class="fee-panel">
+
+                    <div class="fee-panel-heading">
+                        <div>
+                            <small>FINANCIAL OVERVIEW</small>
+                            <h3>Fee collection</h3>
+                        </div>
+                        <span class="fee-filter">This month <i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+
+                    <div class="fee-highlight">
+                        <span>Total collected</span>
+                        <strong>₹8,40,000</strong>
+                        <small><i class="fa-solid fa-arrow-trend-up"></i> Payment overview</small>
+                    </div>
+
+                    <div class="fee-breakdown">
+                        <div class="fee-breakdown-item">
+                            <span class="fee-dot paid"></span>
+                            <div><strong>Paid</strong><small>Completed payments</small></div>
+                            <strong>70%</strong>
+                        </div>
+                        <div class="fee-breakdown-item">
+                            <span class="fee-dot pending"></span>
+                            <div><strong>Pending</strong><small>Awaiting payment</small></div>
+                            <strong>20%</strong>
+                        </div>
+                        <div class="fee-breakdown-item">
+                            <span class="fee-dot overdue"></span>
+                            <div><strong>Overdue</strong><small>Past due date</small></div>
+                            <strong>10%</strong>
+                        </div>
+                    </div>
+
+                    <div class="fee-progress">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                </div>
+
+                <div class="fee-floating-card">
+                    <span><i class="fa-solid fa-indian-rupee-sign"></i></span>
+                    <div><strong>Payment received</strong><small>₹8,000 successfully recorded</small></div>
+                </div>
+
+            </div>
+
+            <div class="showcase-content">
+                <span class="section-eyebrow">SMART FEE MANAGEMENT</span>
+
+                <h2>
+                    Clear records.
+                    <span>Better financial visibility.</span>
+                </h2>
+
+                <p>
+                    Keep track of resident fee payments, pending dues and payment
+                    history. Make it easier to understand your hostel's financial
+                    position.
+                </p>
+
+                <ul class="showcase-points">
+                    <li><i class="fa-solid fa-circle-check"></i> Track paid and pending fees</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Maintain payment history</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Monitor upcoming due dates</li>
+                    <li><i class="fa-solid fa-circle-check"></i> View collection summaries</li>
+                </ul>
+
+                <a href="/products/contact" class="text-link">
+                    Explore fee management
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section class="attendance-section section-padding">
+
+        <div class="section-container attendance-layout">
+
+            <div class="attendance-content">
+                <span class="section-eyebrow">ATTENDANCE & DAILY OPERATIONS</span>
+
+                <h2>
+                    Stay informed.
+                    <span>Every single day.</span>
+                </h2>
+
+                <p>
+                    Maintain attendance records and keep track of everyday hostel
+                    activities. Give administrators a clearer view of resident
+                    participation and daily operations.
+                </p>
+
+                <div class="attendance-points">
+                    <div>
+                        <span><i class="fa-solid fa-calendar-check"></i></span>
+                        <div><strong>Daily attendance</strong><small>Maintain organised daily records.</small></div>
+                    </div>
+                    <div>
+                        <span><i class="fa-solid fa-bell"></i></span>
+                        <div><strong>Operational updates</strong><small>Keep track of important activities.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="attendance-visual">
+
+                <div class="attendance-card">
+                    <div class="attendance-card-heading">
+                        <div>
+                            <small>DAILY REPORT</small>
+                            <h3>Attendance summary</h3>
+                        </div>
+                        <span><i class="fa-regular fa-calendar"></i> Today</span>
+                    </div>
+
+                    <div class="attendance-main">
+                        <div class="attendance-circle">
+                            <div>
+                                <strong>96.8%</strong>
+                                <small>Present</small>
+                            </div>
+                        </div>
+                        <div class="attendance-legend">
+                            <div><span class="legend-dot present"></span><strong>240</strong><small>Present</small>
+                            </div>
+                            <div><span class="legend-dot absent"></span><strong>8</strong><small>Absent</small></div>
+                        </div>
+                    </div>
+
+                    <div class="attendance-bottom">
+                        <span>Attendance recorded</span>
+                        <strong>248 residents</strong>
+                    </div>
+                </div>
+
+                <div class="attendance-floating">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Daily report updated</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHY VENDORSMAN -->
+    <section class="why-section section-padding">
+
+        <div class="section-container">
+
+            <div class="section-heading centered-heading">
+                <span class="section-eyebrow">WHY VENDORSMAN</span>
+                <h2>
+                    Designed to make
+                    <span>management feel effortless.</span>
+                </h2>
+                <p>
+                    Bring your hostel's everyday activities into one connected
+                    experience that is easier to manage and understand.
+                </p>
+            </div>
+
+            <div class="why-grid">
+
+                <div class="why-card">
+                    <span><i class="fa-solid fa-layer-group"></i></span>
+                    <h3>Everything connected</h3>
+                    <p>Manage essential hostel activities from one central platform.</p>
+                </div>
+
+                <div class="why-card">
+                    <span><i class="fa-solid fa-bolt"></i></span>
+                    <h3>Less manual work</h3>
+                    <p>Reduce scattered records and simplify everyday administration.</p>
+                </div>
+
+                <div class="why-card">
+                    <span><i class="fa-solid fa-eye"></i></span>
+                    <h3>Clear visibility</h3>
+                    <p>Understand room occupancy, payments and resident activity.</p>
+                </div>
+
+                <div class="why-card">
+                    <span><i class="fa-solid fa-shield-halved"></i></span>
+                    <h3>Organised information</h3>
+                    <p>Keep important hostel information structured and accessible.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PRODUCT DEMO VIDEO -->
+    <section class="demo-section section-padding" id="demo">
+
+        <div class="section-container">
+
+            <div class="section-heading centered-heading">
+                <span class="section-eyebrow">SEE IT IN ACTION</span>
+                <h2>
+                    Take a closer look at
+                    <span>smarter hostel management.</span>
+                </h2>
+                <p>
+                    Explore how a connected platform can simplify the everyday
+                    responsibilities of hostel administration.
+                </p>
+            </div>
+
+            <div class="demo-video-wrapper">
+
+                <div class="demo-video-frame">
+                    <video controls playsinline preload="metadata" poster="assets/images/hostel-demo-poster.jpg">
+
+                        <source src="assets/videos/hostel-management-demo.mp4" type="video/mp4">
+
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+
+                <div class="demo-video-caption">
+                    <div>
+                        <span class="demo-caption-icon">
+                            <i class="fa-solid fa-circle-play"></i>
+                        </span>
+                        <div>
+                            <strong>Vendorsman Hostel Management</strong>
+                            <small>A closer look at the platform</small>
+                        </div>
+                    </div>
+
+                    <button type="button" (click)="openTour()">
+                        Explore the product
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="final-cta-section">
+
+        <div class="cta-decoration cta-decoration-one"></div>
+        <div class="cta-decoration cta-decoration-two"></div>
+
+        <div class="section-container cta-content">
+
+            <span class="section-eyebrow">READY FOR A BETTER WAY?</span>
+
+            <h2>
+                Make hostel management
+                <span>simpler, smarter and connected.</span>
+            </h2>
+
+            <p>
+                Bring your hostel operations together with Vendorsman.
+                Start building a more organised management experience.
+            </p>
+
+            <div class="cta-buttons">
+                <a href="/products/contact" class="cta-primary">
+                    Let's get started
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <button type="button" class="cta-secondary" (click)="openTour()">
+                    Take a product tour
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="hostel-footer">
+
+        <div class="section-container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand-column">
+                    <a class="brand footer-brand" href="/products/sales">
+                        <span class="brand-symbol">V</span>
+                        <span class="brand-name">Vendorsman</span>
+                    </a>
+
+                    <p>
+                        Technology that brings people, processes and business
+                        operations together.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Product</strong>
+                    <a href="#overview">Overview</a>
+                    <a href="#features">Features</a>
+                    <a href="#workflow">How it works</a>
+                    <a href="#demo">Product demo</a>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Explore</strong>
+                    <a href="/products/sales">All products</a>
+                    <a href="/products/contact">Contact us</a>
+                </div>
+
+                <div class="footer-contact">
+                    <strong>Let's connect</strong>
+                    <p>Have questions about hostel management?</p>
+                    <a href="/get-in-touch">
+                        Talk to our team
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Vendorsman. All rights reserved.</span>
+                <span>Built for better business operations.</span>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- PRODUCT TOUR MODAL -->
+    @if (tourOpen) {
+    <div class="tour-overlay" (click)="closeTour()">
+
+        <div class="tour-modal" (click)="$event.stopPropagation()">
+
+            <button type="button" class="tour-close" (click)="closeTour()" aria-label="Close product tour">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="tour-modal-left">
+
+                <span class="tour-eyebrow">VENDORSMAN PRODUCT TOUR</span>
+
+                <div class="tour-modal-icon">
+                    <i [class]="currentTourStep.icon"></i>
+                </div>
+
+                <span class="tour-step-count">
+                    STEP {{ currentTourStep.number }} / 04
+                </span>
+
+                <h2>{{ currentTourStep.title }}</h2>
+
+                <p>{{ currentTourStep.description }}</p>
+
+                <div class="tour-progress">
+                    @for (step of tourSteps; track step.number; let i = $index) {
+                    <button type="button" [class.active]="i === activeTourStep"
+                        [attr.aria-label]="'Go to step ' + (i + 1)" (click)="goToTourStep(i)">
+                    </button>
+                    }
+                </div>
+
+                <div class="tour-controls">
+                    <button type="button" class="tour-prev" [disabled]="activeTourStep === 0"
+                        (click)="previousTourStep()">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Previous
+                    </button>
+
+                    <button type="button" class="tour-next" (click)="nextTourStep()">
+                        {{ activeTourStep === tourSteps.length - 1 ? 'Finish tour' : 'Next step' }}
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="tour-modal-right">
+                <div class="tour-preview-decoration"></div>
+
+                <div class="tour-preview-card">
+                    <div class="tour-preview-top">
+                        <span class="tour-preview-logo">V</span>
+                        <span>Vendorsman</span>
+                        <i class="fa-solid fa-ellipsis"></i>
+                    </div>
+
+                    <div class="tour-preview-body">
+                        <span>YOUR HOSTEL OVERVIEW</span>
+                        <h3>Everything in one place.</h3>
+
+                        <div class="tour-preview-stats">
+                            <div><i class="fa-solid fa-users"></i><strong>248</strong><small>Residents</small></div>
+                            <div><i class="fa-solid fa-bed"></i><strong>32</strong><small>Available</small></div>
+                        </div>
+
+                        <div class="tour-preview-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <span class="tour-preview-caption">
+                    A connected hostel management experience
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+    }
+
+</div>

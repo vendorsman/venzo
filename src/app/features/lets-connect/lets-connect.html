@@ -1,0 +1,409 @@
+<div class="connect-page">
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="hero-label">
+            <span class="label-line"></span>
+            LET'S TALK
+        </div>
+
+        <h1 class="hero-title">
+            Powering the Next
+            <br>
+            Move <span>starts with a</span>
+            <br>
+            <span>conversation.</span>
+        </h1>
+
+        <p class="hero-description">
+            Whether you want to hop on a call or write out your idea first,
+            we're ready when you are.
+        </p>
+    </section>
+
+    <!-- TOP CTA -->
+    <section class="top-cta">
+        <div>
+            <span class="cta-eyebrow">LET'S MAKE IT HAPPEN</span>
+            <h2>Have an idea in mind?</h2>
+            <p>Let's turn your next big idea into something meaningful.</p>
+        </div>
+
+        <a href="#booking" class="cta-button">
+            Talk to our team <span>↗</span>
+        </a>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section class="booking-section" id="booking">
+
+        <div class="booking-card">
+
+            <!-- SALES HEADING -->
+            <div class="sales-heading">
+                <h2>Contact Our Sales Team</h2>
+
+                <p class="sales-quote">
+                    Let's discuss your ideas and how we can help.
+                </p>
+            </div>
+
+            <p class="booking-description">
+                Pick a date that works for you, and let's talk about your project.
+            </p>
+
+            <!-- CALENDAR -->
+            <div class="calendar-container">
+
+                <div class="calendar-header">
+
+                    <button type="button" class="month-arrow" (click)="previousMonth()" [disabled]="!canGoPrevious()"
+                        aria-label="Previous month">
+                        ‹
+                    </button>
+
+                    <h3>{{ monthName }} {{ currentYear }}</h3>
+
+                    <button type="button" class="month-arrow" (click)="nextMonth()" aria-label="Next month">
+                        ›
+                    </button>
+
+                </div>
+
+                <div class="calendar-grid">
+
+                    <div class="weekday" *ngFor="let day of weekDays">
+                        {{ day }}
+                    </div>
+
+                    <ng-container *ngFor="let day of calendarDays">
+
+                        <div class="calendar-cell">
+
+                            <button *ngIf="day !== null" type="button" class="date-button"
+                                [class.available]="isAvailable(day)" [class.selected]="isSelected(day)"
+                                [disabled]="!isAvailable(day)" (click)="selectDate(day)">
+
+                                {{ day }}
+
+                            </button>
+
+                        </div>
+
+                    </ng-container>
+
+                </div>
+
+                <!-- TIME SLOTS -->
+                <div class="time-section" *ngIf="selectedDate">
+
+                    <p class="time-heading">
+                        Available times —
+                        {{ selectedDate | date:'EEE, MMM d' }}
+                    </p>
+
+                    <div class="time-grid">
+
+                        <button type="button" *ngFor="let time of availableTimes" class="time-button"
+                            [class.selected-time]="selectedTime === time"
+                            [class.unavailable-time]="!isTimeAvailable(selectedDate, time)"
+                            [disabled]="!isTimeAvailable(selectedDate, time)" (click)="selectTime(time)">
+
+                            {{ time }}
+
+                        </button>
+
+                    </div>
+
+                    <p class="availability-note">
+                        <span class="available-dot"></span>
+                        Available
+
+                        <span class="unavailable-dot"></span>
+                        Unavailable
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- BOOKING ERROR -->
+            <div class="booking-error" *ngIf="bookingError">
+                {{ bookingError }}
+            </div>
+
+            <!-- BOOKING FORM -->
+            <div class="form-section" *ngIf="selectedBooking">
+
+                <!-- SELECTED APPOINTMENT -->
+                <div class="selected-slot">
+
+                    <p class="form-heading">Your appointment</p>
+
+                    <p>
+                        {{ selectedBooking.date | date:'EEEE, MMMM d, y' }}
+                    </p>
+
+                    <p>{{ selectedBooking.time }}</p>
+
+                </div>
+
+                <!-- CUSTOMER DETAILS -->
+                <div *ngIf="!bookingConfirmed">
+
+                    <h3>Your Details</h3>
+
+                    <form #bookingForm="ngForm" (ngSubmit)="confirmBooking(bookingForm)" novalidate>
+
+                        <!-- NAME -->
+                        <div class="form-group">
+
+                            <label for="name">Your Name *</label>
+
+                            <input id="name" type="text" name="name" placeholder="Jane Doe" [(ngModel)]="formData.name"
+                                #name="ngModel" required minlength="2">
+
+                            <small class="error-message" *ngIf="name.invalid && name.touched">
+
+                                <span *ngIf="name.errors?.['required']">
+                                    Name is required.
+                                </span>
+
+                                <span *ngIf="name.errors?.['minlength']">
+                                    Enter at least 2 characters.
+                                </span>
+
+                            </small>
+
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="form-group">
+
+                            <label for="email">Your Email *</label>
+
+                            <input id="email" type="email" name="email" placeholder="jane@company.com"
+                                [(ngModel)]="formData.email" #email="ngModel" required email [pattern]="emailPattern">
+
+                            <small class="error-message" *ngIf="email.invalid && email.touched">
+
+                                <span *ngIf="email.errors?.['required']">
+                                    Email is required.
+                                </span>
+
+                                <span *ngIf="email.errors?.['email'] || email.errors?.['pattern']">
+                                    Enter a valid email, e.g. name@company.com.
+                                </span>
+
+                            </small>
+
+                        </div>
+
+                        <!-- MOBILE -->
+                        <div class="form-group">
+
+                            <label for="mobile">Mobile Number *</label>
+
+                            <div class="mobile-input">
+
+                                <div class="country-selector">
+
+                                    <img *ngIf="selectedCountryData" [src]="selectedCountryData.flagImage"
+                                        [alt]="selectedCountryData.name" class="country-flag">
+
+                                    <select name="selectedCountry" [(ngModel)]="selectedCountry"
+                                        (ngModelChange)="onCountryChange()" aria-label="Select country">
+
+                                        <option *ngFor="let country of countries" [value]="country.iso2">
+
+                                            {{ country.name }} ({{ country.code }})
+
+                                        </option>
+
+                                    </select>
+
+                                    <span class="dropdown-arrow">▾</span>
+
+                                </div>
+
+                                <span class="country-extension">
+                                    {{ formData.countryCode }}
+                                </span>
+
+                                <input id="mobile" type="tel" name="mobile" placeholder="9876543210"
+                                    [(ngModel)]="formData.mobile" #mobile="ngModel" required pattern="[0-9]{10}"
+                                    maxlength="10" inputmode="numeric" (input)="cleanMobileNumber()">
+
+                            </div>
+
+                            <small class="field-hint">
+                                Enter your mobile number without the country code.
+                            </small>
+
+                            <small class="error-message" *ngIf="mobile.invalid && mobile.touched">
+
+                                <span *ngIf="mobile.errors?.['required']">
+                                    Mobile number is required.
+                                </span>
+
+                                <span *ngIf="mobile.errors?.['pattern']">
+                                    Mobile number must contain exactly 10 digits.
+                                </span>
+
+                            </small>
+
+                        </div>
+
+                        <!-- MESSAGE -->
+                        <div class="form-group">
+
+                            <label for="message">
+                                What would you like to discuss? *
+                            </label>
+
+                            <textarea id="message" name="message" rows="4"
+                                placeholder="Tell us about your project or idea..." [(ngModel)]="formData.message"
+                                #message="ngModel" required (ngModelChange)="updateWordCount()">
+                            </textarea>
+
+                            <div class="word-counter" *ngIf="formData.message.trim().length > 0"
+                                [class.word-limit]="wordCount > 200">
+
+                                <span *ngIf="wordCount <= 200">
+                                    {{ 200 - wordCount }} words remaining
+                                </span>
+
+                                <span *ngIf="wordCount > 200">
+                                    {{ wordCount - 200 }} words over the limit
+                                </span>
+
+                            </div>
+
+                            <small class="error-message" *ngIf="message.touched && !formData.message.trim()">
+
+                                Please enter your message.
+
+                            </small>
+
+                        </div>
+
+                        <!-- CONFIRM BOOKING BUTTON -->
+                        <button type="submit" [disabled]="bookingForm.invalid || wordCount > 200 || emailSending"  class="confirm-button">
+
+                            <span *ngIf="!emailSending">
+                                Confirm Booking
+                            </span>
+
+                            <span *ngIf="emailSending">
+                                Sending Confirmation...
+                            </span>
+
+                        </button>
+                        <!-- EMAIL ERROR -->
+                        <p class="error-message" *ngIf="emailError">
+                            {{ emailError }}
+                        </p>
+
+                    </form>
+
+                </div>
+
+                <!-- BOOKING CONFIRMATION -->
+                <div class="confirmation" *ngIf="bookingConfirmed && emailSent">
+
+                    <div class="success-icon">✓</div>
+
+                    <h3>Your slot has been confirmed!</h3>
+
+                    <p>
+                        Your appointment has been successfully booked.
+                    </p>
+
+                    <p>
+                        A confirmation email has been sent to
+                        <strong>{{ formData.email }}</strong>.
+                    </p>
+
+                    <p>
+                        Selected date:
+                        {{ selectedBooking?.date | date:'mediumDate' }}
+                    </p>
+
+                    <p>
+                        Selected time:
+                        {{ selectedBooking?.time }}
+                    </p>
+
+                </div>
+
+                <!-- CONTACT OPTIONS -->
+                <div class="contact-options">
+
+                    <h3>Prefer another way to connect?</h3>
+
+                    <div class="contact-item">
+
+                        <span class="contact-label">
+                            SEND A MESSAGE
+                        </span>
+
+                        <a href="mailto:YOUR_EMAIL_HERE">
+                            Email our team →
+                        </a>
+
+                    </div>
+
+                    <div class="contact-item">
+
+                        <span class="contact-label">
+                            GIVE US A CALL
+                        </span>
+
+                        <a href="tel:+917338831885">
+                            +91 733 883 1885 →
+                        </a>
+
+                    </div>
+
+                    <div class="contact-item">
+
+                        <span class="contact-label">
+                            CHAT WITH US
+                        </span>
+
+                        <a href="https://wa.me/917338831885" target="_blank" rel="noopener noreferrer">
+
+                            Chat on WhatsApp →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="bottom-cta">
+
+        <span class="cta-eyebrow">
+            YOUR NEXT MOVE STARTS HERE
+        </span>
+
+        <h2>Let's build something great together.</h2>
+
+        <p>
+            Have questions? Our team is just one conversation away.
+        </p>
+
+        <a href="#booking" class="cta-button">
+            Connect with us <span>↗</span>
+        </a>
+
+    </section>
+
+</div>

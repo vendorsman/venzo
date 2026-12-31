@@ -1,0 +1,75 @@
+<!-- SOLUTIONS SECTION -->
+<section class="solutions-section">
+
+  <div class="section-container">
+
+    <div class="solutions-layout">
+
+      <!-- LEFT CONTENT -->
+      <div class="solutions-intro">
+
+        <span class="eyebrow">
+          <span class="eyebrow-line"></span>
+          OUR SOLUTIONS
+        </span>
+
+        <h2>
+          Technology that works.
+          <span>Solutions that matter.</span>
+        </h2>
+
+        <p class="solutions-description">
+          We combine intelligent technology, innovative thinking,
+          and business expertise to help organizations simplify
+          operations, improve efficiency, and achieve sustainable growth.
+        </p>
+
+        <a routerLink="/solutions" class="primary-btn">
+          Explore Our Solutions
+          <span class="btn-arrow">↗</span>
+        </a>
+
+        <div class="solutions-note">
+          <span class="note-dot"></span>
+          Built around your business needs
+        </div>
+
+      </div>
+
+      <!-- RIGHT SOLUTIONS LIST -->
+      <div class="solutions-list">
+
+        @for (solution of solutions; track solution.title; let i = $index) {
+
+          <div class="solution-item">
+
+            <div class="solution-number">
+              {{ (i + 1).toString().padStart(2, '0') }}
+            </div>
+
+            <div class="solution-icon">
+              {{ solution.icon }}
+            </div>
+
+            <div class="solution-content">
+
+              <h3>{{ solution.title }}</h3>
+
+              <p>{{ solution.description }}</p>
+
+            </div>
+
+            <span class="solution-arrow">↗</span>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+    
+  </div>
+
+</section>

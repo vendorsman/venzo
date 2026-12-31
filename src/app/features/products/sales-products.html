@@ -1,0 +1,201 @@
+<section class="products-page">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="product-sidebar">
+
+        <div class="sidebar-top">
+            <span class="sidebar-label">EXPLORE VENDORSMAN</span>
+
+            <h2>Our Products</h2>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text" placeholder="I'm looking for..." [(ngModel)]="searchText">
+            </div>
+        </div>
+
+        <!-- CATEGORY MENU -->
+        <div class="category-menu">
+
+            <p class="category-heading">PRODUCT CATEGORIES</p>
+
+            <a routerLink="/products/sales" class="category-link active">
+                <span>Sales</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+        </div>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <div>
+                <span class="bottom-title">Looking for the right solution?</span>
+                <p>Let's find the right product for your business.</p>
+            </div>
+
+            <a routerLink="/contact" class="category-link">
+                <span>Get in Touch</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="products-content">
+
+        <!-- PAGE HEADER -->
+        <div class="page-heading">
+
+            <div class="breadcrumb">
+                <span>Products</span>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span class="current">Sales</span>
+            </div>
+
+            <span class="eyebrow">VENDORSMAN BUSINESS SOLUTIONS</span>
+
+            <h1>Sales Products</h1>
+
+            <p>
+                Powerful solutions designed to simplify your operations, empower your people and help your business grow.
+            </p>
+
+        </div>
+
+
+        <!-- PRODUCTS SECTION -->
+        <div class="products-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Explore our products</h2>
+                    <p>Everything you need to manage your business better.</p>
+                </div>
+
+                <span class="product-count">
+                    {{ filteredProducts.length }} Products
+                </span>
+
+            </div>
+
+
+            <!-- PRODUCT CARDS -->
+            <div class="product-grid">
+
+                @for (product of filteredProducts; track product.name) {
+
+                <article class="product-card">
+
+                    <!-- CARD TOP -->
+                    <div class="card-top">
+
+                        <div class="product-icon">
+                            {{ product.initial }}
+                        </div>
+
+                        <span class="product-category">
+                                SALES SOLUTION
+                            </span>
+
+                    </div>
+
+
+                    <!-- PRODUCT INFORMATION -->
+                    <div class="product-info">
+
+                        <span class="product-subtitle">
+                                {{ product.subtitle }}
+                            </span>
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p>{{ product.description }}</p>
+
+                    </div>
+
+
+                    <!-- FEATURES -->
+                    <div class="feature-list">
+
+                        @for (feature of product.features; track feature) {
+
+                        <span class="feature-item">
+                                    <i class="fa-solid fa-check"></i>
+                                    {{ feature }}
+                                </span> }
+
+                    </div>
+
+
+                    <!-- CARD FOOTER -->
+                    <div class="card-footer">
+
+                        <a [routerLink]="product.route" class="explore-link">
+
+                            <span>Explore Product</span>
+
+
+
+                        </a>
+
+                        <a [routerLink]="product.route" class="card-arrow">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+
+                </article>
+
+                }
+
+
+                <!-- EMPTY STATE -->
+                @if (filteredProducts.length === 0) {
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <h3>No products found</h3>
+
+                    <p>Try searching with another product name.</p>
+
+                </div>
+
+                }
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM CTA -->
+        <section class="contact-banner">
+
+            <div class="contact-content">
+
+                <span>LET'S BUILD SOMETHING BETTER</span>
+
+                <h2>Not sure which solution is right for you?</h2>
+
+                <p>
+                    Talk to our team and discover how NOVA can help your organization work smarter.
+                </p>
+
+            </div>
+
+            <a routerLink="/contact" class="contact-button">
+                <span>Get in Touch</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+</section>

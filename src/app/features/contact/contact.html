@@ -1,0 +1,355 @@
+
+<div class="connect-page">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+
+    <div class="hero-label">
+      <span class="label-line"></span>
+      LET'S TALK
+    </div>
+
+    <h1 class="hero-title">
+      Powering the Next
+      <br>
+      Move <span>starts with a</span>
+      <br>
+      <span>conversation.</span>
+    </h1>
+
+    <p class="hero-description">
+      Whether you want to hop on a call or write out your idea first,
+      we're ready when you are.
+    </p>
+
+  </section>
+
+
+  <!-- BOOKING SECTION -->
+  <section class="booking-section">
+
+    <div class="booking-card">
+
+      <div class="sales-heading">
+        <h2>Contact Our Sales Team</h2>
+
+        <p class="sales-quote">
+          Let's discuss your ideas and how we can help.
+        </p>
+      </div>
+
+      <p class="booking-description">
+        Pick a date that works for you, and let's talk about your project.
+      </p>
+
+
+      <!-- BOOKING NOTICE -->
+      <div class="booking-notice">
+
+        <p>
+          Looking for a career opportunity?
+          <a href="#">Use the job application form</a>
+        </p>
+
+      </div>
+
+
+      <!-- CALENDAR -->
+      <div class="calendar-container">
+
+        <!-- CALENDAR HEADER -->
+        <div class="calendar-header">
+
+          <button
+            type="button"
+            class="month-arrow"
+            (click)="previousMonth()"
+            aria-label="Previous month">
+            ‹
+          </button>
+
+          <h3>{{ monthName }} {{ currentYear }}</h3>
+
+          <button
+            type="button"
+            class="month-arrow"
+            (click)="nextMonth()"
+            aria-label="Next month">
+            ›
+          </button>
+
+        </div>
+
+
+        <!-- WEEK DAYS -->
+        <div class="calendar-grid">
+
+          <div
+            class="weekday"
+            *ngFor="let day of weekDays">
+
+            {{ day }}
+
+          </div>
+
+
+          <!-- CALENDAR DATES -->
+          <ng-container *ngFor="let day of calendarDays">
+
+            <div class="calendar-cell">
+
+              <button
+                *ngIf="day !== null"
+                type="button"
+                class="date-button"
+                [class.available]="isAvailable(day)"
+                [class.selected]="isSelected(day)"
+                [disabled]="!isAvailable(day)"
+                (click)="selectDate(day)">
+
+                {{ day }}
+
+              </button>
+
+            </div>
+
+          </ng-container>
+
+        </div>
+
+
+        <!-- AVAILABLE TIME SLOTS -->
+        <div
+          class="time-section"
+          *ngIf="selectedDate && availableTimes.length > 0">
+
+          <p class="time-heading">
+
+            Available times —
+            {{ selectedDate | date:'EEE, MMM d' }}
+
+          </p>
+
+          <div class="time-grid">
+
+            <button
+              type="button"
+              *ngFor="let time of availableTimes"
+              class="time-button"
+              [class.selected-time]="selectedTime === time"
+              (click)="selectTime(time)">
+
+              {{ time }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- NO SLOTS MESSAGE -->
+        <p
+          class="no-slots"
+          *ngIf="selectedDate && availableTimes.length === 0">
+
+          No more available time slots for this date.
+          Please select another date.
+
+        </p>
+
+      </div>
+
+
+      <!-- APPOINTMENT DETAILS -->
+      <div class="form-section">
+
+        <div class="selected-slot">
+
+          <p class="form-heading">
+            Your appointment
+          </p>
+
+          <p *ngIf="selectedDate">
+            {{ selectedDate | date:'EEEE, MMMM d, y' }}
+          </p>
+
+          <p *ngIf="!selectedDate">
+            Please select a date.
+          </p>
+
+          <p>
+            {{ selectedTime || 'Please select a time.' }}
+          </p>
+
+        </div>
+
+
+        <!-- BOOKING FORM -->
+        <div *ngIf="!bookingConfirmed">
+
+          <h3>Your Details</h3>
+
+          <form
+            #bookingForm="ngForm"
+            (ngSubmit)="confirmBooking(bookingForm)">
+
+
+            <!-- NAME -->
+            <div class="form-group">
+
+              <label>Your Name *</label>
+
+              <input
+                type="text"
+                name="name"
+                placeholder="Jane Doe"
+                [(ngModel)]="formData.name"
+                required>
+
+            </div>
+
+
+            <!-- EMAIL -->
+            <div class="form-group">
+
+              <label>Your Email *</label>
+
+              <input
+                type="email"
+                name="email"
+                placeholder="jane@company.com"
+                [(ngModel)]="formData.email"
+                required
+                email>
+
+            </div>
+
+
+            <!-- MOBILE -->
+            <div class="form-group">
+
+              <label>Mobile Number *</label>
+
+              <input
+                type="tel"
+                name="mobile"
+                placeholder="+91 98765 43210"
+                [(ngModel)]="formData.mobile"
+                required
+                pattern="[0-9+ ]{10,15}">
+
+            </div>
+
+
+            <!-- MESSAGE -->
+            <div class="form-group">
+
+              <label>What would you like to discuss? *</label>
+
+              <textarea
+                name="message"
+                rows="4"
+                placeholder="e.g. We need a customized booking platform for our hotel."
+                [(ngModel)]="formData.message"
+                required>
+              </textarea>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+            <button
+              type="submit"
+              class="confirm-button"
+              [disabled]="bookingForm.invalid || !selectedDate || !selectedTime">
+
+              Confirm Booking
+
+            </button>
+
+          </form>
+
+        </div>
+
+
+        <!-- CONFIRMATION -->
+        <div
+          class="confirmation"
+          *ngIf="bookingConfirmed">
+
+          <h3>Thank you!</h3>
+
+          <p>
+            Your booking details have been captured successfully.
+          </p>
+
+          <p>
+            Selected date:
+            {{ selectedDate | date:'mediumDate' }}
+          </p>
+
+          <p>
+            Selected time: {{ selectedTime }}
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- CONTACT OPTIONS -->
+      <div class="contact-options">
+
+        <h3>Prefer another way to connect?</h3>
+
+        <div class="contact-item">
+
+          <span class="contact-label">
+            SEND A MESSAGE
+          </span>
+
+          <a href="mailto:YOUR_EMAIL_HERE">
+            Email our team →
+          </a>
+
+        </div>
+
+
+        <div class="contact-item">
+
+          <span class="contact-label">
+            GIVE US A CALL
+          </span>
+
+          <a href="tel:+917338831885">
+            +91 733 883 1885 →
+          </a>
+
+        </div>
+
+
+        <div class="contact-item">
+
+          <span class="contact-label">
+            CHAT WITH US
+          </span>
+
+          <a
+            href="https://wa.me/917338831885"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Chat on WhatsApp →
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
