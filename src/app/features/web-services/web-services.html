@@ -1,0 +1,579 @@
+<!-- =====================================
+     HERO SECTION
+===================================== -->
+
+<section class="web-hero">
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                WEB DEVELOPMENT SERVICES
+            </span>
+
+            <h1>
+                Building Digital
+                <span>Experiences That Matter.</span>
+            </h1>
+
+            <p>
+                We design and develop modern websites and powerful web applications
+                that help businesses connect with customers, streamline operations
+                and accelerate digital growth.
+            </p>
+
+            <div class="hero-actions">
+
+                <a routerLink="/contact" class="btn-primary">
+                    Let's Build Together <span>↗</span>
+                </a>
+
+                <a href="#web-capabilities" class="btn-secondary">
+                    Explore Services <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                <span></span>
+                Designed for what's next.
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-background"></div>
+
+            <div class="browser-window">
+
+                <div class="browser-header">
+
+                    <div class="browser-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="browser-url">
+                        www.yourbusiness.com
+                    </div>
+
+                </div>
+
+                <div class="browser-body">
+
+                    <div class="website-navbar">
+
+                        <div class="website-logo">VENZO.</div>
+
+                        <div class="website-links">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="website-button"></div>
+
+                    </div>
+
+                    <div class="website-hero">
+
+                        <span>INNOVATION MEETS INTELLIGENCE</span>
+
+                        <h2>
+                            Transforming Ideas
+                            Into Digital Reality.
+                        </h2>
+
+                        <div class="website-description"></div>
+                        <div class="website-description short"></div>
+
+                        <div class="website-cta"></div>
+
+                    </div>
+
+                    <div class="website-cards">
+
+                        <div class="website-card">
+                            <span>01</span>
+                            <div></div>
+                            <small></small>
+                        </div>
+
+                        <div class="website-card">
+                            <span>02</span>
+                            <div></div>
+                            <small></small>
+                        </div>
+
+                        <div class="website-card">
+                            <span>03</span>
+                            <div></div>
+                            <small></small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="floating-card floating-top">
+                <span class="floating-icon">✦</span>
+                Modern Experiences
+            </div>
+
+            <div class="floating-card floating-bottom">
+                <span class="online-dot"></span>
+                Built for Growth
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     INTRODUCTION
+===================================== -->
+
+<section class="intro-section">
+
+    <div class="section-container intro-grid">
+
+        <div class="intro-heading">
+
+            <span class="eyebrow">OUR WEB EXPERTISE</span>
+
+            <h2>
+                More Than Just
+                <span>Building Websites.</span>
+            </h2>
+
+        </div>
+
+        <div class="intro-content">
+
+            <p>
+                Your website is often the first interaction customers have
+                with your business. It should communicate your value,
+                create trust and make every interaction meaningful.
+            </p>
+
+            <p>
+                At VENZO, we bring together design, engineering and
+                technology to develop digital platforms that support
+                real business objectives.
+            </p>
+
+            <a routerLink="/contact" class="text-link">
+                Discuss your project <span>↗</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SERVICES
+===================================== -->
+
+<section class="services-section" id="web-capabilities">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">WHAT WE OFFER</span>
+
+            <h2>
+                Complete Web Development
+                <span>Solutions.</span>
+            </h2>
+
+            <p>
+                From engaging business websites to complex web applications,
+                we develop digital solutions for every stage of business growth.
+            </p>
+
+        </div>
+
+        <div class="services-grid">
+
+            @for (service of services; track service.number) {
+
+            <article class="service-card">
+
+                <div class="service-card-top">
+
+                    <div class="service-icon">
+                        {{ service.icon }}
+                    </div>
+
+                    <span class="service-number">
+                        {{ service.number }}
+                    </span>
+
+                </div>
+
+                <h3>{{ service.title }}</h3>
+
+                <p>{{ service.description }}</p>
+
+                <a routerLink="/contact" class="service-link">
+                    <span>Explore solution</span>
+                    <span>↗</span>
+                </a>
+
+            </article>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     WHY CHOOSE US
+===================================== -->
+
+<section class="benefits-section">
+
+    <div class="section-container benefits-grid">
+
+        <div class="benefits-content">
+
+            <span class="eyebrow">WHY VENZO</span>
+
+            <h2>
+                Engineering Digital
+                <span>Success.</span>
+            </h2>
+
+            <p class="benefits-description">
+                We believe technology should create measurable business value.
+                Our approach combines practical thinking, modern engineering
+                and long-term digital vision.
+            </p>
+
+            <div class="benefits-list">
+
+                @for (benefit of benefits; track benefit.number) {
+
+                <div class="benefit-item">
+
+                    <span class="benefit-number">
+                        {{ benefit.number }}
+                    </span>
+
+                    <div>
+
+                        <h3>{{ benefit.title }}</h3>
+
+                        <p>{{ benefit.description }}</p>
+
+                    </div>
+
+                </div>
+
+                }
+
+            </div>
+
+        </div>
+
+        <div class="benefits-visual">
+
+            <div class="visual-orbit">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="orbit-center">
+                    <span>VENZO</span>
+                    <strong>WEB</strong>
+                    <small>DEVELOPMENT</small>
+                </div>
+
+                <div class="orbit-node node-one">UI/UX</div>
+                <div class="orbit-node node-two">CODE</div>
+                <div class="orbit-node node-three">API</div>
+                <div class="orbit-node node-four">CLOUD</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     TECHNOLOGY STACK
+===================================== -->
+
+<section class="technology-section">
+
+    <div class="section-container">
+
+        <div class="section-heading centered">
+
+            <span class="eyebrow">TECHNOLOGY STACK</span>
+
+            <h2>
+                Built With the Right
+                <span>Technology.</span>
+            </h2>
+
+            <p>
+                We leverage modern frameworks, programming languages
+                and database technologies to build reliable solutions.
+            </p>
+
+        </div>
+
+        <div class="technology-grid">
+
+            @for (tech of technologies; track tech.name) {
+
+            <div class="technology-card">
+
+                <div class="technology-info">
+                    <h3>{{ tech.name }}</h3>
+                    <span>{{ tech.category }}</span>
+                </div>
+
+                <span class="technology-arrow">↗</span>
+
+            </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     DEVELOPMENT PROCESS
+===================================== -->
+
+<section class="process-section">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">OUR APPROACH</span>
+
+            <h2>
+                A Clear Process.
+                <span>Meaningful Results.</span>
+            </h2>
+
+            <p>
+                Every successful digital product starts with a clear strategy
+                and a structured development process.
+            </p>
+
+        </div>
+
+        <div class="process-grid">
+
+            @for (step of process; track step.number) {
+
+            <div class="process-card">
+
+                <span class="process-number">
+                    {{ step.number }}
+                </span>
+
+                <div class="process-line"></div>
+
+                <h3>{{ step.title }}</h3>
+
+                <p>{{ step.description }}</p>
+
+            </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     INDUSTRIES
+===================================== -->
+
+<section class="industries-section">
+
+    <div class="section-container industries-grid">
+
+        <div class="industries-heading">
+
+            <span class="eyebrow">INDUSTRIES WE SERVE</span>
+
+            <h2>
+                Technology for
+                <span>Every Industry.</span>
+            </h2>
+
+            <p>
+                We create adaptable digital platforms that address
+                different business challenges and industry requirements.
+            </p>
+
+            <a routerLink="/contact" class="industries-link">
+                Find Your Solution <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="industries-list">
+
+            @for (industry of industries; track industry; let i = $index) {
+
+            <div class="industry-item">
+
+                <span class="industry-number">
+                    {{ (i + 1).toString().padStart(2, '0') }}
+                </span>
+
+                <h3>{{ industry }}</h3>
+
+                <span class="industry-arrow">↗</span>
+
+            </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FAQ
+===================================== -->
+
+<section class="faq-section">
+
+    <div class="section-container faq-grid">
+
+        <div class="faq-heading">
+
+            <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+
+            <h2>
+                Questions?
+                <span>We've Got Answers.</span>
+            </h2>
+
+            <p>
+                Learn more about our web development services
+                and how we work with businesses.
+            </p>
+
+            <a routerLink="/contact" class="text-link">
+                Talk to our team <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="faq-list">
+
+            @for (faq of faqs; track faq.question; let i = $index) {
+
+            <div class="faq-item" [class.active]="openFaq === i">
+
+                <button type="button" class="faq-question" (click)="toggleFaq(i)" [attr.aria-expanded]="openFaq === i">
+
+                    <span>{{ faq.question }}</span>
+
+                    <span class="faq-icon">
+                        {{ openFaq === i ? '−' : '+' }}
+                    </span>
+
+                </button>
+
+                @if (openFaq === i) {
+
+                <div class="faq-answer">
+
+                    <p>{{ faq.answer }}</p>
+
+                </div>
+
+                }
+
+            </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FINAL CTA
+===================================== -->
+
+<section class="final-cta-section">
+
+    <div class="section-container">
+
+        <div class="final-cta">
+
+            <div class="cta-content">
+
+                <span class="eyebrow">
+                    LET'S CREATE SOMETHING GREAT
+                </span>
+
+                <h2>
+                    Your Next Digital
+                    <span>Chapter Starts Here.</span>
+                </h2>
+
+                <p>
+                    Have a business idea or a project in mind?
+                    Let's work together to turn your vision into reality.
+                </p>
+
+                <a routerLink="/contact" class="btn-primary">
+                    Start a Conversation <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="cta-circle circle-one"></div>
+            <div class="cta-circle circle-two"></div>
+
+        </div>
+
+    </div>
+
+</section>

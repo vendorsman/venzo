@@ -1,0 +1,444 @@
+<!-- HERO -->
+<section class="software-hero">
+    <div class="hero-container">
+
+        <div class="hero-content">
+            <span class="eyebrow">CUSTOM SOFTWARE DEVELOPMENT</span>
+
+            <h1>
+                Software Designed
+                <span>Around Your Business.</span>
+            </h1>
+
+            <p>
+                We design and develop tailored software solutions that
+                simplify operations, solve business challenges and help
+                organizations grow through technology.
+            </p>
+
+            <div class="hero-actions">
+                <a routerLink="/contact" class="primary-btn">
+                    Build Your Software
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a routerLink="/services" class="secondary-btn">
+                    Explore Services
+                </a>
+            </div>
+
+            <div class="hero-highlights">
+                <div>
+                    <i class="fa-solid fa-check-circle"></i>
+                    Business-focused solutions
+                </div>
+                <div>
+                    <i class="fa-solid fa-check-circle"></i>
+                    Scalable architecture
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="software-window">
+                <div class="window-header">
+                    <div class="window-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>Business Dashboard</span>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="dashboard-sidebar">
+                        <div class="sidebar-logo">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <span class="active"></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="dashboard-main">
+                        <div class="dashboard-title">
+                            <div>
+                                <span>OVERVIEW</span>
+                                <h3>Dashboard</h3>
+                            </div>
+                            <div class="profile-circle">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-stats">
+                            <div class="stat-card">
+                                <span>Revenue</span>
+                                <strong>₹ 84.5K</strong>
+                                <small>+12.8%</small>
+                            </div>
+                            <div class="stat-card">
+                                <span>Orders</span>
+                                <strong>1,240</strong>
+                                <small>+8.4%</small>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <span>Business Performance</span>
+                            <div class="chart-bars">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-lines">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="floating-card floating-one">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Systems
+            </div>
+
+            <div class="floating-card floating-two">
+                <i class="fa-solid fa-bolt"></i>
+                Smart Automation
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro-section">
+    <div class="section-container intro-grid">
+
+        <div class="intro-heading">
+            <span class="eyebrow">SOFTWARE BUILT FOR YOUR NEEDS</span>
+
+            <h2>
+                Your Challenges.
+                <span>Our Technology Solutions.</span>
+            </h2>
+        </div>
+
+        <div class="intro-content">
+            <p>
+                Every business operates differently. Generic software may
+                not always support the specific workflows, processes and
+                objectives that make your organization unique.
+            </p>
+
+            <p>
+                At VENZO, we build custom software applications that
+                align with your business requirements. From internal
+                management systems to complex enterprise platforms,
+                we turn business challenges into practical digital solutions.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">WHAT WE DEVELOP</span>
+
+            <h2>
+                Custom Software
+                <span>Solutions For Every Need.</span>
+            </h2>
+
+            <p>
+                Purpose-built applications that improve business
+                performance and simplify everyday operations.
+            </p>
+        </div>
+
+        <div class="services-grid">
+            @for (service of services; track service.number) {
+            <article class="service-card">
+
+                <div class="card-top">
+                    <span class="service-number">{{ service.number }}</span>
+                    <i [class]="service.icon"></i>
+                </div>
+
+                <h3>{{ service.title }}</h3>
+
+                <p>{{ service.description }}</p>
+
+                <a routerLink="/contact" class="card-link">
+                    Discuss your project
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </article>
+            }
+        </div>
+
+    </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries-section">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">INDUSTRIES WE SERVE</span>
+
+            <h2>
+                Technology For
+                <span>Every Business Sector.</span>
+            </h2>
+
+            <p>
+                We create industry-focused software that addresses
+                real operational challenges.
+            </p>
+        </div>
+
+        <div class="industries-grid">
+            @for (industry of industries; track industry.title) {
+            <article class="industry-card">
+
+                <div class="industry-icon">
+                    <i [class]="industry.icon"></i>
+                </div>
+
+                <h3>{{ industry.title }}</h3>
+
+                <p>{{ industry.description }}</p>
+
+            </article>
+            }
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY VENZO -->
+<section class="why-section">
+    <div class="section-container why-grid">
+
+        <div class="why-content">
+            <span class="eyebrow">WHY VENZO</span>
+
+            <h2>
+                Built Around Your Business.
+                <span>Designed For Growth.</span>
+            </h2>
+
+            <p>
+                We combine business understanding, thoughtful engineering
+                and modern technologies to build software that delivers
+                long-term value.
+            </p>
+
+            <div class="why-points">
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    Solutions tailored to your requirements
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    Scalable and maintainable architecture
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    Secure and reliable development
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    Seamless third-party integrations
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    Ongoing support and improvements
+                </div>
+
+            </div>
+        </div>
+
+        <div class="why-visual">
+
+            <div class="visual-circle circle-one"></div>
+            <div class="visual-circle circle-two"></div>
+
+            <div class="visual-center">
+                <i class="fa-solid fa-code"></i>
+                <span>VENZO</span>
+                <small>ENGINEERED FOR BUSINESS</small>
+            </div>
+
+            <div class="visual-label label-top">UNDERSTAND</div>
+            <div class="visual-label label-right">DEVELOP</div>
+            <div class="visual-label label-bottom">DELIVER</div>
+            <div class="visual-label label-left">INNOVATE</div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section class="technology-section">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">OUR TECHNOLOGY STACK</span>
+
+            <h2>
+                Built With
+                <span>Modern Technologies.</span>
+            </h2>
+
+            <p>
+                We select the right technologies based on your
+                project requirements, performance and scalability.
+            </p>
+        </div>
+
+        <div class="technology-list">
+            @for (technology of technologies; track technology) {
+            <div class="technology-item">
+                {{ technology }}
+            </div>
+            }
+        </div>
+
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">OUR DEVELOPMENT APPROACH</span>
+
+            <h2>
+                From Business Idea
+                <span>To Software Solution.</span>
+            </h2>
+
+            <p>
+                A structured development approach that takes your
+                project from initial requirements to deployment.
+            </p>
+        </div>
+
+        <div class="process-grid">
+            @for (step of process; track step.number) {
+            <article class="process-card">
+
+                <span class="process-number">{{ step.number }}</span>
+
+                <div class="process-line"></div>
+
+                <h3>{{ step.title }}</h3>
+
+                <p>{{ step.description }}</p>
+
+            </article>
+            }
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="section-container faq-grid">
+
+        <div class="faq-heading">
+            <span class="eyebrow">COMMON QUESTIONS</span>
+
+            <h2>
+                Frequently Asked
+                <span>Questions.</span>
+            </h2>
+
+            <p>
+                Learn more about our custom software development
+                services and approach.
+            </p>
+
+            <a routerLink="/contact" class="faq-contact">
+                Have another question?
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="faq-list">
+            @for (faq of faqs; track faq.question; let i = $index) {
+            <div class="faq-item" [class.active]="openFaq === i">
+
+                <button class="faq-question" (click)="toggleFaq(i)" [attr.aria-expanded]="openFaq === i">
+
+                    <span>{{ faq.question }}</span>
+
+                    <i [class]="openFaq === i
+                            ? 'fa-solid fa-minus'
+                            : 'fa-solid fa-plus'">
+                    </i>
+
+                </button>
+
+                @if (openFaq === i) {
+                <div class="faq-answer">
+                    <p>{{ faq.answer }}</p>
+                </div>
+                }
+
+            </div>
+            }
+        </div>
+
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+    <div class="section-container cta-content">
+
+        <span class="eyebrow">HAVE A SOFTWARE IDEA?</span>
+
+        <h2>
+            Let's Build Software
+            <span>That Works For You.</span>
+        </h2>
+
+        <p>
+            Partner with VENZO to transform your business requirements
+            into powerful, scalable and reliable software solutions.
+        </p>
+
+        <a routerLink="/contact" class="primary-btn">
+            Start Your Project
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+</section>

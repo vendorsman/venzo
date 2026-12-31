@@ -1,0 +1,291 @@
+<section class="app-hero">
+    <div class="hero-container">
+
+        <div class="hero-content">
+            <span class="eyebrow">MOBILE APP DEVELOPMENT</span>
+
+            <h1>
+                Building Mobile Experiences
+                <span>That Move Business Forward.</span>
+            </h1>
+
+            <p>
+                We design and develop innovative mobile applications that connect
+                businesses with customers through seamless, intelligent and scalable
+                digital experiences.
+            </p>
+
+            <div class="hero-actions">
+                <a routerLink="/contact" class="primary-btn">
+                    Let's Build Your App <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a routerLink="/services" class="secondary-btn">
+                    Explore Services
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="phone phone-back">
+                <div class="phone-screen">
+                    <div class="screen-header"></div>
+                    <div class="screen-block"></div>
+                    <div class="screen-block small"></div>
+                    <div class="screen-nav"></div>
+                </div>
+            </div>
+
+            <div class="phone phone-front">
+                <div class="phone-screen">
+                    <div class="app-logo">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3>Hello!</h3>
+                    <p>Your digital experience starts here.</p>
+                    <div class="app-button"></div>
+                    <div class="app-lines"></div>
+                    <div class="app-lines short"></div>
+                </div>
+            </div>
+
+            <div class="floating-tag tag-one">
+                <i class="fa-solid fa-bolt"></i> High Performance
+            </div>
+
+            <div class="floating-tag tag-two">
+                <i class="fa-solid fa-shield-halved"></i> Secure Apps
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro-section">
+    <div class="section-container intro-grid">
+
+        <div>
+            <span class="eyebrow">DIGITAL EXPERIENCES</span>
+            <h2>
+                Your Business.
+                <span>One Powerful App.</span>
+            </h2>
+        </div>
+
+        <div class="intro-content">
+            <p>
+                Mobile applications have become an essential part of modern business.
+                At VENZO, we transform ideas into functional digital products that
+                improve customer engagement, simplify operations and create new
+                opportunities for growth.
+            </p>
+            <p>
+                From concept and design to development and deployment, we build
+                applications around your business objectives.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">WHAT WE OFFER</span>
+            <h2>
+                Complete Mobile App
+                <span>Development Solutions.</span>
+            </h2>
+            <p>
+                Technology and expertise to bring your mobile application vision to life.
+            </p>
+        </div>
+
+        <div class="services-grid">
+            @for (service of services; track service.number) {
+            <article class="service-card">
+                <div class="card-top">
+                    <span class="service-number">{{ service.number }}</span>
+                    <i [class]="service.icon"></i>
+                </div>
+
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+
+                <a routerLink="/contact" class="card-link">
+                    Discuss your project
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+            }
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY VENZO -->
+<section class="why-section">
+    <div class="section-container why-grid">
+
+        <div class="why-content">
+            <span class="eyebrow">WHY VENZO</span>
+            <h2>
+                More Than Just
+                <span>App Development.</span>
+            </h2>
+
+            <p>
+                We combine business understanding, thoughtful design and modern
+                engineering to deliver mobile applications that create measurable value.
+            </p>
+
+            <div class="why-points">
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    Business-focused development
+                </div>
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    Scalable application architecture
+                </div>
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    User-centric design approach
+                </div>
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    Reliable support and maintenance
+                </div>
+            </div>
+        </div>
+
+        <div class="why-visual">
+            <div class="visual-circle circle-one"></div>
+            <div class="visual-circle circle-two"></div>
+            <div class="visual-center">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span>VENZO</span>
+            </div>
+            <div class="visual-label label-top">DESIGN</div>
+            <div class="visual-label label-right">DEVELOP</div>
+            <div class="visual-label label-bottom">INNOVATE</div>
+            <div class="visual-label label-left">GROW</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section class="technology-section">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">OUR TECHNOLOGY STACK</span>
+            <h2>
+                Powered By Modern
+                <span>Mobile Technologies.</span>
+            </h2>
+            <p>
+                We choose the right technology based on your application requirements.
+            </p>
+        </div>
+
+        <div class="technology-list">
+            @for (technology of technologies; track technology) {
+            <div class="technology-item">
+                {{ technology }}
+            </div>
+            }
+        </div>
+
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+    <div class="section-container">
+
+        <div class="section-heading">
+            <span class="eyebrow">HOW WE WORK</span>
+            <h2>
+                From Idea To
+                <span>Application Launch.</span>
+            </h2>
+        </div>
+
+        <div class="process-grid">
+            @for (step of process; track step.number) {
+            <article class="process-card">
+                <span class="process-number">{{ step.number }}</span>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.description }}</p>
+            </article>
+            }
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="section-container faq-grid">
+
+        <div class="faq-heading">
+            <span class="eyebrow">COMMON QUESTIONS</span>
+            <h2>
+                Frequently Asked
+                <span>Questions.</span>
+            </h2>
+            <p>
+                Find answers to common questions about our mobile application services.
+            </p>
+        </div>
+
+        <div class="faq-list">
+            @for (faq of faqs; track faq.question; let i = $index) {
+            <div class="faq-item" [class.active]="openFaq === i">
+
+                <button class="faq-question" (click)="toggleFaq(i)">
+                    <span>{{ faq.question }}</span>
+                    <i [class]="openFaq === i
+              ? 'fa-solid fa-minus'
+              : 'fa-solid fa-plus'"></i>
+                </button>
+
+                @if (openFaq === i) {
+                <div class="faq-answer">
+                    <p>{{ faq.answer }}</p>
+                </div>
+                }
+
+            </div>
+            }
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="final-cta">
+    <div class="section-container cta-content">
+        <span class="eyebrow">HAVE AN APP IDEA?</span>
+
+        <h2>
+            Let's Turn Your Idea
+            <span>Into Reality.</span>
+        </h2>
+
+        <p>
+            Partner with VENZO to create mobile experiences that connect,
+            engage and accelerate your business.
+        </p>
+
+        <a routerLink="/contact" class="primary-btn">
+            Start Your Project
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</section>

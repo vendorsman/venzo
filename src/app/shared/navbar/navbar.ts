@@ -274,19 +274,19 @@ export class Navbar {
                     name: 'Web Development',
                     description: 'Modern business websites',
                     icon: '⌘',
-                    route: '/services/web-development'
+                    route: '/features/web-services'
                 },
                 {
                     name: 'App Development',
                     description: 'Mobile and web applications',
                     icon: '◇',
-                    route: '/services/app-development'
+                    route: '/features/appdev-services'
                 },
                 {
                     name: 'Software Development',
                     description: 'Custom software solutions',
                     icon: '▦',
-                    route: '/services/software-development'
+                    route: '/features/custom-software'
                 },
                 {
                     name: 'Software Development',
@@ -331,43 +331,43 @@ export class Navbar {
 
     // RESOURCES
 
-resourceGroups: MenuGroup[] = [
-  {
-    heading: 'EXPLORE',
-    links: [
-      {
-        name: 'Blog',
-        description: 'Ideas, insights and the latest updates',
-        icon: '✧',
-        route: '/blog'
-      },
-      {
-        name: 'Resources',
-        description: 'Explore useful business resources',
-        icon: '◈',
-        route: '/resources'
-      },
-      {
-        name: 'Guides',
-        description: 'Learn something new with practical guides',
-        icon: '▤',
-        route: '/guides'
-      },
-      {
-        name: 'Help Centre',
-        description: 'Find answers, support and assistance',
-        icon: '?',
-        route: '/help-centre'
-      },
-      {
-        name: 'Careers',
-        description: 'Explore career opportunities with us',
-        icon: '↗',
-        route: '/careers'
-      }
-    ]
-  }
-];
+    resourceGroups: MenuGroup[] = [
+        {
+            heading: 'EXPLORE',
+            links: [
+                {
+                    name: 'Blog',
+                    description: 'Ideas, insights and the latest updates',
+                    icon: '✧',
+                    route: '/blog'
+                },
+                {
+                    name: 'Resources',
+                    description: 'Explore useful business resources',
+                    icon: '◈',
+                    route: '/resources'
+                },
+                {
+                    name: 'Guides',
+                    description: 'Learn something new with practical guides',
+                    icon: '▤',
+                    route: '/guides'
+                },
+                {
+                    name: 'Help Centre',
+                    description: 'Find answers, support and assistance',
+                    icon: '?',
+                    route: '/help-centre'
+                },
+                {
+                    name: 'Careers',
+                    description: 'Explore career opportunities with us',
+                    icon: '↗',
+                    route: '/careers'
+                }
+            ]
+        }
+    ];
 
     // RESOURCES
     industriesGroups: MenuGroup[] = [
@@ -413,7 +413,7 @@ resourceGroups: MenuGroup[] = [
                 }
             ]
         }
-        
+
 
     ];
 }

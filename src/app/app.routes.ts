@@ -14,6 +14,9 @@ import { LetsConnect } from './features/lets-connect/lets-connect';
 import { EmployeeManagement } from './features/products/employee-management/employee-management';
 import { GetInTouch } from './features/get-in-touch/get-in-touch';
 import { Blog } from './features/blog/blog';
+import { WebServices } from './features/web-services/web-services';
+import { CustomSoftware } from './features/custom-software/custom-software';
+import { AppdevServices } from './features/appdev-services/appdev-services';
 import { Resources } from './features/resources/resources';
 export const routes: Routes = [
 
@@ -70,7 +73,18 @@ export const routes: Routes = [
     path: 'resources',
     component: Resources
   },
-
+  {
+    path: 'features/web-services',
+    component: WebServices
+  },
+  {
+    path: 'features/appdev-services',
+    component: AppdevServices
+  },
+  {
+    path: 'features/custom-software',
+    component: CustomSoftware
+  },
   {
     path: 'products/hostel-management',
     component: HostelManagement

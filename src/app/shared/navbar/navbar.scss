@@ -1,13 +1,29 @@
-
 :host {
     display: block;
     position: relative;
     z-index: 1000;
+    font-family: 'Inter', sans-serif;
 }
 
 * {
     box-sizing: border-box;
 }
+
+/* =====================================
+   THEME VARIABLES
+===================================== */
+
+$orange: #F58220;
+$orange-dark: #D96A0B;
+$black: #111111;
+$white: #FFFFFF;
+$text: #333333;
+$muted: #777777;
+$border: #EAEAEA;
+$light: #F8F8F8;
+
+$heading-font: 'Manrope', sans-serif;
+$body-font: 'Inter', sans-serif;
 
 /* =====================================
    HEADER
@@ -20,7 +36,6 @@
     right: 0;
     width: 100%;
     z-index: 9999;
-
     transition: transform 0.3s ease-in-out;
     will-change: transform;
 }
@@ -43,17 +58,14 @@
 .navbar {
     width: 100%;
     min-height: 76px;
-
     padding: 0 4%;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 30px;
 
-    background: rgba(255, 255, 255, 0.96);
-
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
 
@@ -73,8 +85,7 @@
     gap: 10px;
 
     text-decoration: none;
-    color: #111;
-
+    color: $black;
     flex-shrink: 0;
 }
 
@@ -85,11 +96,12 @@
     display: grid;
     place-items: center;
 
-    background: #111;
-    color: #fff;
+    background: $orange;
+    color: $white;
 
     border-radius: 9px;
 
+    font-family: $heading-font;
     font-weight: 800;
     font-size: 20px;
 
@@ -101,7 +113,8 @@
 }
 
 .brand-name {
-    color: #111;
+    color: $black;
+    font-family: $heading-font;
     font-size: 22px;
     font-weight: 800;
     letter-spacing: -0.8px;
@@ -116,7 +129,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 22px;
 
     margin: 0;
@@ -132,7 +144,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     gap: 6px;
 
     padding: 12px 0;
@@ -143,9 +154,9 @@
     color: #505050;
     text-decoration: none;
 
-    font-family: inherit;
+    font-family: $body-font;
     font-size: 14px;
-    font-weight: 550;
+    font-weight: 500;
 
     white-space: nowrap;
     cursor: pointer;
@@ -154,7 +165,6 @@
 
     &::after {
         content: '';
-
         position: absolute;
         left: 0;
         bottom: 5px;
@@ -162,7 +172,7 @@
         width: 100%;
         height: 2px;
 
-        background: #111;
+        background: $orange;
 
         transform: scaleX(0);
         transform-origin: left;
@@ -172,7 +182,7 @@
 
     &:hover,
     &.active {
-        color: #111;
+        color: $orange-dark;
     }
 
     &:hover::after,
@@ -183,6 +193,7 @@
 
 .nav-link i {
     font-size: 10px;
+    color: $orange;
 }
 
 /* =====================================
@@ -193,25 +204,24 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-
     gap: 20px;
-
     flex-shrink: 0;
 
     a {
+        font-family: $body-font;
         font-size: 14px;
-        font-weight: 650;
+        font-weight: 600;
         text-decoration: none;
         white-space: nowrap;
     }
 }
 
 .sign-in {
-    color: #444;
+    color: #444444;
     transition: color 0.25s ease;
 
     &:hover {
-        color: #999;
+        color: $orange;
     }
 }
 
@@ -223,19 +233,19 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     gap: 9px;
 
     padding: 12px 19px;
 
-    background: #111;
-    color: #fff;
+    background: $orange;
+    color: $white;
 
-    border: 1px solid #111;
-    border-radius: 9px;
+    border: 1px solid $orange;
+    border-radius: 8px;
 
-    font-size: 13px;
-    font-weight: 650;
+    font-family: $body-font;
+    font-size: 14px;
+    font-weight: 600;
 
     white-space: nowrap;
     text-decoration: none;
@@ -246,12 +256,12 @@
         box-shadow 0.25s ease;
 
     &:hover {
-        background: #303030;
-        color: #fff;
+        background: $orange-dark;
+        border-color: $orange-dark;
+        color: $white;
 
         transform: translateY(-2px);
-
-        box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 7px 18px rgba(245, 130, 32, 0.25);
     }
 
     span {
@@ -269,18 +279,16 @@
 
 .mega-menu {
     position: absolute;
-
     top: calc(100% + 10px);
     left: 0;
 
     width: 100%;
-
     padding: 32px;
 
-    background: #fff;
+    background: $white;
 
     border: 1px solid rgba(0, 0, 0, 0.07);
-    border-radius: 18px;
+    border-radius: 16px;
 
     box-shadow:
         0 25px 70px rgba(0, 0, 0, 0.09),
@@ -303,11 +311,9 @@
 
 .mega-menu::before {
     content: '';
-
     position: absolute;
     top: -11px;
     left: 0;
-
     width: 100%;
     height: 11px;
 }
@@ -316,7 +322,6 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-
     transform: translateY(0);
 }
 
@@ -327,15 +332,19 @@
 .mega-groups {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 35px;
 }
 
-.column-heading {
-    color: #999;
+/* =====================================
+   MEGA MENU HEADINGS
+===================================== */
 
-    font-size: 10px;
-    font-weight: 750;
+.column-heading {
+    color: $orange-dark;
+
+    font-family: $body-font;
+    font-size: 12px;
+    font-weight: 600;
 
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -350,37 +359,36 @@
 .mega-link {
     display: flex;
     align-items: center;
-
     gap: 14px;
 
     padding: 13px 12px;
     margin: 0 -12px 5px;
 
     text-decoration: none;
-
-    border-radius: 11px;
+    border-radius: 10px;
 
     transition:
         background 0.25s ease,
         transform 0.25s ease;
 
     &:hover {
-        background: #f7f7f7;
+        background: #FFF6ED;
         transform: translateX(4px);
 
         .link-icon {
-            background: #111;
-            color: #fff;
+            background: $orange;
+            color: $white;
             transform: scale(1.04);
         }
 
         .link-content strong {
-            color: #111;
+            color: $orange-dark;
         }
 
         .link-arrow {
             opacity: 1;
             transform: translateX(0);
+            color: $orange;
         }
     }
 }
@@ -394,11 +402,10 @@
     display: grid;
     place-items: center;
 
-    background: #f3f3f3;
-    color: #222;
+    background: #FFF1E3;
+    color: $orange-dark;
 
-    border-radius: 12px;
-
+    border-radius: 10px;
     font-size: 17px;
 
     transition: all 0.25s ease;
@@ -407,30 +414,29 @@
 .link-content {
     display: flex;
     flex-direction: column;
-
     gap: 5px;
 
     strong {
-        color: #252525;
-
-        font-size: 13px;
-        font-weight: 700;
+        color: $black;
+        font-family: $heading-font;
+        font-size: 14px;
+        font-weight: 600;
 
         transition: color 0.25s ease;
     }
 
     small {
-        color: #888;
-
-        font-size: 11px;
+        color: $muted;
+        font-family: $body-font;
+        font-size: 12px;
+        font-weight: 400;
         line-height: 1.5;
     }
 }
 
 .link-arrow {
     margin-left: auto;
-
-    color: #111;
+    color: $black;
 
     opacity: 0;
     transform: translateX(-5px);
@@ -447,21 +453,23 @@
     align-items: center;
     justify-content: space-between;
 
-    border-top: 1px solid #eee;
+    border-top: 1px solid $border;
 
     margin-top: 25px;
     padding-top: 20px;
 
-    color: #888;
-    font-size: 11px;
+    color: $muted;
+    font-family: $body-font;
+    font-size: 13px;
 
     a {
-        color: #111;
-        font-weight: 700;
+        color: $orange-dark;
+        font-weight: 600;
         text-decoration: none;
+        transition: color 0.25s ease;
 
         &:hover {
-            color: #777;
+            color: $black;
         }
     }
 }
@@ -480,7 +488,6 @@
 ===================================== */
 
 @media (max-width: 1100px) and (min-width: 851px) {
-
     .navbar {
         padding: 0 22px;
         gap: 18px;
@@ -521,16 +528,13 @@
 ===================================== */
 
 @media (max-width: 850px) {
-
     .site-header {
         padding: 12px 4%;
     }
 
     .navbar {
         min-height: 66px;
-
         padding: 0 16px;
-
         gap: 10px;
 
         border-radius: 13px;
@@ -557,31 +561,26 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-
         gap: 6px;
 
         width: 42px;
         height: 42px;
-
         flex-shrink: 0;
 
-        border: 1px solid #eee;
-        border-radius: 10px;
+        border: 1px solid $orange;
+        border-radius: 9px;
 
-        background: #111;
-
+        background: $orange;
         cursor: pointer;
 
         span {
             width: 19px;
             height: 2px;
 
-            background: #fff;
-
+            background: $white;
             margin: 0 auto;
 
             border-radius: 5px;
-
             transition: 0.3s ease;
 
             &:first-child.open {
@@ -601,7 +600,6 @@
         flex-direction: column;
 
         position: absolute;
-
         top: calc(100% + 10px);
         left: 0;
 
@@ -612,10 +610,10 @@
 
         padding: 14px;
 
-        background: #fff;
+        background: $white;
 
-        border: 1px solid #eee;
-        border-radius: 15px;
+        border: 1px solid $border;
+        border-radius: 14px;
 
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.10);
 
@@ -624,7 +622,6 @@
         pointer-events: none;
 
         transform: translateY(-8px);
-
         transition: 0.25s ease;
 
         z-index: 100;
@@ -634,7 +631,6 @@
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-
         transform: translateY(0);
     }
 
@@ -644,56 +640,54 @@
         align-items: center;
 
         width: 100%;
-
         padding: 16px 10px;
 
         border: none;
-        border-bottom: 1px solid #f0f0f0;
+        border-bottom: 1px solid #F0F0F0;
 
         background: transparent;
 
-        color: #222;
-
+        color: $black;
         text-decoration: none;
 
-        font-family: inherit;
+        font-family: $body-font;
         font-size: 14px;
-        font-weight: 650;
+        font-weight: 500;
 
         cursor: pointer;
-
         transition: color 0.2s ease;
 
         &:hover {
-            color: #888;
+            color: $orange-dark;
         }
 
         i {
             font-size: 11px;
+            color: $orange;
         }
     }
 
     .mobile-submenu {
         display: flex;
         flex-direction: column;
-
         gap: 14px;
 
         padding: 12px 18px 17px;
 
-        background: #fafafa;
-
+        background: #FFF7EF;
         border-radius: 9px;
 
         a {
-            color: #666;
-
+            color: #555555;
+            font-family: $body-font;
             font-size: 13px;
-
+            font-weight: 400;
             text-decoration: none;
 
+            transition: color 0.2s ease;
+
             &:hover {
-                color: #111;
+                color: $orange-dark;
             }
         }
     }
@@ -703,27 +697,26 @@
     .mobile-actions {
         display: flex;
         align-items: center;
-
         gap: 12px;
 
         padding: 18px 5px 5px;
 
         a {
             flex: 1;
-
             text-align: center;
 
             text-decoration: none;
+            color: $black;
 
-            color: #222;
-
+            font-family: $body-font;
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .get-started {
-            color: #fff;
-            background: #111;
+            color: $white;
+            background: $orange;
+            border-color: $orange;
         }
     }
 }
@@ -733,7 +726,6 @@
 ===================================== */
 
 @media (max-width: 380px) {
-
     .brand-name {
         font-size: 17px;
     }
@@ -745,6 +737,18 @@
 
     .navbar {
         padding: 0 12px;
+    }
+
+    .mobile-actions {
+        gap: 7px;
+
+        a {
+            font-size: 11px;
+        }
+
+        .get-started {
+            padding: 10px 8px;
+        }
     }
 }
 
@@ -759,5 +763,6 @@
     *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
