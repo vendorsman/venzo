@@ -3,14 +3,14 @@ import { Component, signal, inject, DestroyRef } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-
+import { WhatsappChat } from '../../shared/components/whatsapp-chat/whatsapp-chat';
 import { Navbar } from '../../shared/navbar/navbar';
 import { Footer } from '../../shared/footer/footer';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [RouterOutlet, Navbar, Footer],
+  imports: [RouterOutlet, Navbar, Footer, WhatsappChat],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss'
 })
